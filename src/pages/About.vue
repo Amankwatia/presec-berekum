@@ -1,7 +1,7 @@
 <template>
   <div class="about">
     <!-- Page Header -->
-    <section class="bg-navy text-white py-20">
+    <section class="bg-navy text-white pb-28 pt-32">
       <div class="container mx-auto px-4 text-center">
         <h1 class="text-5xl font-bold mb-4" data-aos="fade-down">About PRESEC, Berekum</h1>
         <p class="text-xl text-gray-300" data-aos="fade-up">Our Heritage, Our Mission, Our Vision</p>
@@ -20,8 +20,7 @@
             </div>
             <h3 class="text-2xl font-bold text-navy mb-4">Our Mission</h3>
             <p class="text-gray-700">
-              To provide quality education that develops the intellectual, moral, and physical capabilities 
-              of students, preparing them to be responsible citizens and future leaders.
+              To bring up well-balanced and disciplined individuals with the needed knowledge and skills for the socio-economic development of our country and the world.
             </p>
           </div>
 
@@ -34,8 +33,7 @@
             </div>
             <h3 class="text-2xl font-bold text-navy mb-4">Our Vision</h3>
             <p class="text-gray-700">
-              To be a leading educational institution in Ghana and beyond, recognized for academic excellence, 
-              character development, and innovation in teaching and learning.
+              Nurturing holistic individuals for the world.
             </p>
           </div>
 
@@ -47,10 +45,12 @@
             </div>
             <h3 class="text-2xl font-bold text-navy mb-4">Core Values</h3>
             <ul class="text-gray-700 space-y-2">
-              <li class="font-semibold">• Excellence</li>
+              <li class="font-semibold">• Dedication</li>
               <li class="font-semibold">• Integrity</li>
               <li class="font-semibold">• Discipline</li>
-              <li class="font-semibold">• Innovation</li>
+              <li class="font-semibold">• Humility</li>
+              <li class="font-semibold">• Discipleship</li>
+              <li class="font-semibold">• Commitment</li>
             </ul>
           </div>
         </div>
@@ -64,19 +64,13 @@
           <h2 class="text-4xl font-bold text-navy text-center mb-8" data-aos="fade-up">Our History</h2>
           <div class="bg-white rounded-lg shadow-lg p-8" data-aos="fade-up">
             <p class="text-lg text-gray-700 leading-relaxed mb-4">
-              PRESEC, Berekum, stands as a beacon of academic excellence and discipline in Ghana's educational landscape. 
-              Founded with the vision of providing quality secondary education to the youth of the Bono Region and beyond, 
-              the school has grown into one of the most respected institutions in the country.
+              The idea of establishing Presbyterian Senior High School, Berekum, was mooted by Berekum Emmanuel Congregation of the Presbyterian Church of Ghana in 1992.  Owing to the unquestionable popularity of the idea, the Berekum District Session of the church endorsed it for the school to be established.  A committee, chaired by Mr. James Kwaku Tuah (educationist), was set up to fast-track arrangements to start the school.  The district minister of the church at that time, Rev. E. A. Asiedu, spearheaded all the activities with the committee's support.
             </p>
             <p class="text-lg text-gray-700 leading-relaxed mb-4">
-              Guided by the principles of <span class="font-semibold italic">Determination and Perseverance</span>, 
-              the school nurtures students to become responsible leaders and innovators in society. Over the years, 
-              PRESEC, Berekum has produced distinguished alumni who have excelled in various fields including medicine, 
-              law, engineering, politics, and the arts.
+              On the 4th of March, 1993, the school was opened under the acting headship of Mr. Asante Boahen, a university graduate and a member of the Emmanuel congregation of the Presbyterian Church of Ghana at Berekum.  Forty (40) students were enrolled in the General Arts Course.  There were only two (2) full-time teachers and fourteen (14) part-time teachers from two (2) sister schools in Berekum, namely, Berekum Secondary School and Berekum Training College.  The two (2) non-teaching staff members were the accountant and the typist.
             </p>
             <p class="text-lg text-gray-700 leading-relaxed">
-              The school's commitment to holistic education ensures that students not only achieve academic success 
-              but also develop strong character, leadership skills, and a sense of social responsibility.
+              As of the 2025/2026 academic year, the student population stood at three thousand four hundred and sixty-nine (3,498), comprising one thousand four hundred and eighty-four (1,484) males and two thousand and fourteen (2,014) females. The staff is currently one hundred and Eighty-seven (187). The teaching staff is one hundred and forty-five (145) made up of one hundred and nine (109) males and thirty-six (36) females, and forty-two (42) non-teaching staff comprising seventeen (17) males and twenty-five (25) females.
             </p>
           </div>
         </div>

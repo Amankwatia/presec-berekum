@@ -234,7 +234,7 @@ const programmes = [
     delay: 0
   },
   {
-    name: 'General Business',
+    name: 'Business Studies',
     summary: 'Accounting, economics, and business analytics delivered with real-world case studies and entrepreneurial simulations.',
     focus: ['Financial literacy labs', 'Enterprise incubation'],
     icon: '💼',

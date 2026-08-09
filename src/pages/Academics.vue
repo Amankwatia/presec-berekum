@@ -1,7 +1,7 @@
 <template>
   <div class="academics">
     <!-- Page Header -->
-    <section class="bg-navy text-white py-20">
+    <section class="bg-navy text-white pb-28 pt-32">
       <div class="container mx-auto px-4 text-center">
         <h1 class="text-5xl font-bold mb-4" data-aos="fade-down">Academics</h1>
         <p class="text-xl text-gray-300" data-aos="fade-up">Excellence in Education</p>

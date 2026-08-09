@@ -2,7 +2,7 @@
   <div class="alumni">
 
     <!-- ── Hero Section ─────────────────────────────────────────── -->
-    <section class="relative bg-navy text-white py-24 overflow-hidden">
+    <section class="relative bg-navy text-white pb-28 pt-32 overflow-hidden">
       <!-- subtle red accent bar -->
       <div class="absolute top-0 left-0 w-full h-1 bg-presec-red"></div>
       <!-- faint pattern overlay -->

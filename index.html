@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Restore client-side route after GitHub Pages serves 404.html fallback.
+      (function () {
+        const redirect = sessionStorage.getItem('redirect')
+        if (redirect && redirect !== location.href) {
+          sessionStorage.removeItem('redirect')
+          history.replaceState(null, '', redirect)
+        }
+      })()
+    </script>
     
     <!-- Primary Meta Tags -->
     <title>PRESEC, Berekum - Determination and Perseverance</title>
