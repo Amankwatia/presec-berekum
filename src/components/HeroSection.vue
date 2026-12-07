@@ -1,8 +1,6 @@
 <template>
   <section
     class="relative h-screen flex items-center justify-center overflow-hidden bg-navy"
-    @mouseenter="stopAutoSlide"
-    @mouseleave="startAutoSlide"
   >
     <!-- Slide Background -->
     <transition name="hero-bg">
