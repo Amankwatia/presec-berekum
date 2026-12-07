@@ -6,13 +6,6 @@
     </linearGradient>
   </defs>
   <g fill="none" fill-rule="evenodd">
-    <!-- Outer swoosh banner -->
-    <path d="M10 210c20 90 120 140 150 140s130-50 150-140l-35-10c-15 65-90 110-115 110s-105-45-120-110L10 210z" fill="#003a73" />
-    <path d="M35 215c18 75 106 120 125 120s107-45 125-120l-22-6c-16 63-86 102-103 102s-87-39-103-102l-22 6z" fill="#ffffff" />
-    <!-- Banner text area -->
-    <path d="M50 230c13 52 88 90 110 90s97-38 110-90" stroke="#003a73" stroke-width="18" stroke-linecap="round" fill="none" />
-    <text x="160" y="295" text-anchor="middle" font-family="'Inter', 'Poppins', sans-serif" font-weight="600" font-size="24" fill="#003a73">DETERMINATION</text>
-    <text x="160" y="325" text-anchor="middle" font-family="'Inter', 'Poppins', sans-serif" font-weight="600" font-size="24" fill="#003a73">&amp; PERSEVERANCE</text>
     <!-- Shield -->
     <path d="M35 60v130c0 80 105 120 125 120s125-40 125-120V60l-125-45L35 60z" fill="url(#shieldGradient)" stroke="#003a73" stroke-width="10" />
     <!-- White saltire -->
@@ -28,8 +21,20 @@
     <!-- Book emblem -->
     <rect x="125" y="220" width="70" height="38" rx="6" fill="#ffffff" stroke="#003a73" stroke-width="6" />
     <path d="M160 226c-14-8-28-8-35-2v24c7-6 21-6 35 2 14-8 28-8 35-2v-24c-7-6-21-6-35 2z" fill="#ffffff" stroke="#003a73" stroke-width="4" />
+    <!-- Motto ribbon (drawn over the foot of the shield) -->
+    <path d="M8 292l22-6v52l-22 4 12-25z" fill="#002a55" />
+    <path d="M312 292l-22-6v52l22 4-12-25z" fill="#002a55" />
+    <path d="M24 284Q160 316 296 284V334Q160 366 24 334Z" fill="#003a73" stroke="#ffffff" stroke-width="3" />
+    <path id="mottoLine1" d="M34 305Q160 334 286 305" fill="none" />
+    <path id="mottoLine2" d="M34 326Q160 355 286 326" fill="none" />
+    <text font-family="'Inter', 'Poppins', sans-serif" font-weight="700" font-size="15" letter-spacing="1" fill="#ffffff" text-anchor="middle">
+      <textPath href="#mottoLine1" startOffset="50%">DEVELOPMENT THROUGH</textPath>
+    </text>
+    <text font-family="'Inter', 'Poppins', sans-serif" font-weight="700" font-size="15" letter-spacing="1" fill="#ffffff" text-anchor="middle">
+      <textPath href="#mottoLine2" startOffset="50%">DETERMINATION</textPath>
+    </text>
     <!-- Header text -->
-    <rect x="70" y="15" width="180" height="40" rx="12" fill="#ffffff" />
-    <text x="160" y="42" text-anchor="middle" font-family="'Inter', 'Poppins', sans-serif" font-weight="600" font-size="20" fill="#003a73">BEREKUM PRESEC SNR. HIGH SCHOOL</text>
+    <rect x="14" y="17" width="292" height="34" rx="12" fill="#ffffff" />
+    <text x="160" y="40" text-anchor="middle" font-family="'Inter', 'Poppins', sans-serif" font-weight="700" font-size="17" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#003a73">BEREKUM PRESEC SNR. HIGH SCHOOL</text>
   </g>
 </svg>
