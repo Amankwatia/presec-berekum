@@ -5,7 +5,7 @@
     @mouseleave="startAutoSlide"
   >
     <!-- Slide Background -->
-    <transition name="hero-fade" mode="out-in">
+    <transition name="hero-bg">
       <div :key="activeSlide.id" class="absolute inset-0 bg-navy">
         <img :src="activeSlide.image" :alt="activeSlide.alt" class="w-full h-full object-cover object-center" />
         <div class="absolute inset-0 bg-gradient-to-br from-navy/60 via-navy/35 to-black/25"></div>
@@ -188,7 +188,7 @@ const stopAutoSlide = () => {
 
 const startAutoSlide = () => {
   if (!intervalId.value) {
-    intervalId.value = window.setInterval(nextSlide, 3000)
+    intervalId.value = window.setInterval(nextSlide, 6000)
   }
 }
 
@@ -212,13 +212,28 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+/* Text: quick swap so it is readable almost the whole time a slide shows */
 .hero-fade-enter-active,
 .hero-fade-leave-active {
-  transition: opacity 0.8s ease;
+  transition: opacity 0.35s ease;
 }
 
 .hero-fade-enter-from,
 .hero-fade-leave-to {
+  opacity: 0;
+}
+
+/* Background photos: crossfade the new slide over the old one, no blank gap */
+.hero-bg-enter-active {
+  transition: opacity 1s ease;
+  z-index: 1;
+}
+
+.hero-bg-leave-active {
+  transition: opacity 1s ease 0.2s;
+}
+
+.hero-bg-enter-from {
   opacity: 0;
 }
 
