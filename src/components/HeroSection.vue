@@ -35,7 +35,7 @@
     </button>
 
     <!-- Hero Content -->
-    <div class="relative z-10 text-center text-white px-6 max-w-4xl mx-auto" data-aos="fade-up">
+    <div class="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
       <transition name="hero-fade" mode="out-in">
         <div :key="activeSlide.id" class="space-y-6">
           <div v-if="activeSlide.badge" class="inline-flex items-center gap-2 bg-white/15 px-4 py-2 rounded-full text-sm tracking-wide uppercase">

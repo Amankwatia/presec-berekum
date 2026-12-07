@@ -4,7 +4,7 @@
     <HeroSection />
 
     <!-- About Summary Section -->
-    <section class="py-16 bg-white" data-aos="fade-up">
+    <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
         <div class="max-w-4xl mx-auto text-center">
           <h2 class="text-4xl font-bold text-navy mb-6">Welcome to PRESEC, Berekum</h2>
@@ -25,7 +25,7 @@
     </section>
 
     <!-- Facilities Section -->
-    <section class="py-16 bg-gray-50" data-aos="fade-up">
+    <section class="py-16 bg-gray-50">
       <div class="container mx-auto px-4">
         <h2 class="text-4xl font-bold text-navy text-center mb-12">Our Facilities</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -38,7 +38,7 @@
           >
             <div class="h-48 bg-gradient-to-br from-navy to-blue-900 flex items-center justify-center">
               <svg class="w-20 h-20 text-white opacity-50" fill="currentColor" viewBox="0 0 20 20">
-                <path :d="facility.icon"/>
+                <path :d="facility.icon" :fill-rule="facility.fillRule || 'nonzero'"/>
               </svg>
             </div>
             <div class="p-6">
@@ -51,7 +51,7 @@
     </section>
 
     <!-- Programmes Section -->
-    <section class="py-16 bg-white" data-aos="fade-up">
+    <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
         <div class="max-w-4xl mx-auto text-center mb-12">
           <h2 class="text-4xl font-bold text-navy">Learning Areas</h2>
@@ -93,7 +93,7 @@
     </section>
 
     <!-- Featured Gallery Section -->
-    <section class="py-16 bg-gray-50" data-aos="fade-up">
+    <section class="py-16 bg-gray-50">
       <div class="container mx-auto px-4">
         <div class="max-w-5xl mx-auto text-center mb-12">
           <span class="inline-block uppercase tracking-widest text-sm text-muted-red font-semibold mb-3">
@@ -110,7 +110,7 @@
             v-for="(item, index) in featuredGallery"
             :key="item.title"
             class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300"
-            :data-aos="index % 2 === 0 ? 'fade-right' : 'fade-left'"
+            data-aos="fade-up"
             :data-aos-delay="index * 100"
           >
             <div class="aspect-w-4 aspect-h-3">
@@ -143,7 +143,7 @@
     </section>
 
     <!-- Announcements Section -->
-    <section class="py-16 bg-white" data-aos="fade-up">
+    <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
         <h2 class="text-4xl font-bold text-navy text-center mb-12">Latest Announcements</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -176,7 +176,7 @@
     </section>
 
     <!-- Call to Action -->
-    <section class="py-16 bg-navy text-white" data-aos="fade-up">
+    <section class="py-16 bg-navy text-white">
       <div class="container mx-auto px-4 text-center">
         <h2 class="text-4xl font-bold mb-6">Ready to Join PRESEC, Berekum?</h2>
         <p class="text-xl mb-8 text-gray-300 max-w-2xl mx-auto">
@@ -206,7 +206,7 @@ const facilities = [
   {
     name: 'Modern Classrooms',
     description: 'Well-equipped learning spaces designed for interactive and engaging education.',
-    icon: 'M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z'
+    icon: 'M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z'
   },
   {
     name: 'Science Laboratories',
@@ -221,7 +221,8 @@ const facilities = [
   {
     name: 'Sports Complex',
     description: 'Extensive facilities for athletics, football, basketball, and other sports.',
-    icon: 'M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3z'
+    icon: 'M5 2h10v1h2a1 1 0 011 1v2a4 4 0 01-3.6 3.98A5 5 0 0111 12.9V15h2a1 1 0 011 1v1H6v-1a1 1 0 011-1h2v-2.1A5 5 0 015.6 9.98 4 4 0 012 6V4a1 1 0 011-1h2V2zM4 5v1a2 2 0 001.1 1.79A5 5 0 015 7V5H4zm12 0h-1v2c0 .27-.03.53-.1.79A2 2 0 0016 6V5z',
+    fillRule: 'evenodd'
   }
 ]
 

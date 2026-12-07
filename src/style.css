@@ -5,6 +5,13 @@
 @tailwind utilities;
 
 @layer base {
+  /* Stop any element (e.g. animated cards) from making the page wider than
+     the screen, which pushed the fixed navbar and menu button off-screen on phones */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply font-sans text-gray-900;
   }

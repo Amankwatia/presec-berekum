@@ -3,22 +3,22 @@
     <!-- Page Header -->
     <section class="bg-navy text-white pb-28 pt-32">
       <div class="container mx-auto px-4 text-center">
-        <h1 class="text-5xl font-bold mb-4" data-aos="fade-down">Admissions</h1>
-        <p class="text-xl text-gray-300" data-aos="fade-up">Join the PRESEC, Berekum Family</p>
+        <h1 class="text-5xl font-bold mb-4">Admissions</h1>
+        <p class="text-xl text-gray-300">Join the PRESEC, Berekum Family</p>
       </div>
     </section>
 
     <!-- Admission Process -->
     <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
-        <h2 class="text-4xl font-bold text-navy text-center mb-12" data-aos="fade-up">Admission Process</h2>
+        <h2 class="text-4xl font-bold text-navy text-center mb-12">Admission Process</h2>
         <div class="max-w-4xl mx-auto">
           <div class="space-y-6">
             <div 
               v-for="(step, index) in admissionSteps" 
               :key="index"
               class="flex items-start bg-gray-50 rounded-lg p-6 hover:shadow-lg transition-shadow duration-300"
-              data-aos="fade-right"
+             
               :data-aos-delay="index * 100"
             >
               <div class="flex-shrink-0 w-12 h-12 bg-muted-red text-white rounded-full flex items-center justify-center font-bold text-xl mr-4">

@@ -3,8 +3,8 @@
     <!-- Page Header -->
     <section class="bg-navy text-white pb-28 pt-32">
       <div class="container mx-auto px-4 text-center">
-        <h1 class="text-5xl font-bold mb-4" data-aos="fade-down">News & Events</h1>
-        <p class="text-xl text-gray-300" data-aos="fade-up">Stay Updated with PRESEC, Berekum</p>
+        <h1 class="text-5xl font-bold mb-4">News & Events</h1>
+        <p class="text-xl text-gray-300">Stay Updated with PRESEC, Berekum</p>
       </div>
     </section>
 
@@ -16,7 +16,7 @@
             v-for="(item, index) in newsItems"
             :key="index"
             class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
-            data-aos="fade-up"
+           
             :data-aos-delay="index * 100"
           >
             <!-- Featured Image Placeholder -->
@@ -64,7 +64,7 @@
             v-for="(event, index) in upcomingEvents"
             :key="index"
             class="bg-white rounded-lg shadow-lg p-6 flex flex-col md:flex-row items-start md:items-center hover:shadow-xl transition-shadow duration-300"
-            data-aos="fade-right"
+            data-aos="fade-up"
             :data-aos-delay="index * 100"
           >
             <!-- Date Box -->

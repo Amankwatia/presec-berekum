@@ -3,8 +3,8 @@
     <!-- Page Header -->
     <section class="bg-navy text-white pb-28 pt-32">
       <div class="container mx-auto px-4 text-center">
-        <h1 class="text-5xl font-bold mb-4" data-aos="fade-down">Contact Us</h1>
-        <p class="text-xl text-gray-300" data-aos="fade-up">We'd Love to Hear From You</p>
+        <h1 class="text-5xl font-bold mb-4">Contact Us</h1>
+        <p class="text-xl text-gray-300">We'd Love to Hear From You</p>
       </div>
     </section>
 
@@ -13,7 +13,7 @@
       <div class="container mx-auto px-4">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           <!-- Contact Information -->
-          <div data-aos="fade-right">
+          <div>
             <h2 class="text-3xl font-bold text-navy mb-6">Get in Touch</h2>
             <p class="text-gray-700 mb-8 leading-relaxed">
               Whether you have questions about admissions, our programs, or just want to learn more about 
@@ -111,7 +111,7 @@
           </div>
 
           <!-- Contact Form -->
-          <div data-aos="fade-left">
+          <div data-aos="fade-up">
             <h2 class="text-3xl font-bold text-navy mb-6">Send Us a Message</h2>
             <form @submit.prevent="submitForm" class="space-y-6">
               <div>
@@ -175,15 +175,25 @@
 
               <button
                 type="submit"
-                class="btn-primary w-full"
+                class="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed"
+                :disabled="sending"
               >
-                Send Message
+                {{ sending ? 'Sending…' : 'Send Message' }}
               </button>
             </form>
 
-            <!-- Success Message -->
-            <div v-if="submitted" class="mt-6 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg">
+            <!-- Status Messages -->
+            <div v-if="status === 'sent'" class="mt-6 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg" role="status">
               Thank you for your message! We'll get back to you soon.
+            </div>
+            <div v-else-if="status === 'mailto'" class="mt-6 bg-blue-50 border border-blue-300 text-navy px-4 py-3 rounded-lg" role="status">
+              Your email app should now open with your message ready to send to
+              <a :href="`mailto:${SCHOOL_EMAIL}`" class="font-semibold underline">{{ SCHOOL_EMAIL }}</a>.
+              Please press <strong>Send</strong> there to deliver it. If nothing opened, email us directly at that address.
+            </div>
+            <div v-else-if="status === 'error'" class="mt-6 bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-lg" role="alert">
+              Sorry, your message could not be sent. Please check your connection and try again, or email us at
+              <a :href="`mailto:${SCHOOL_EMAIL}`" class="font-semibold underline">{{ SCHOOL_EMAIL }}</a>.
             </div>
           </div>
         </div>
@@ -214,31 +224,69 @@
 <script setup>
 import { ref } from 'vue'
 
-const form = ref({
-  name: '',
+const SCHOOL_EMAIL = 'presecbkm@gmail.com'
+
+// To deliver messages straight into a Google Sheet (no email app needed):
+// create a Google Form with Name, Email, Phone, Subject and Message questions,
+// then paste its /formResponse URL and entry IDs below (same steps as
+// docs/alumni-registration-google-forms.md). Until then, the form opens the
+// visitor's email app with the message pre-filled, so nothing is lost.
+const GOOGLE_FORM_ACTION = '' // e.g. 'https://docs.google.com/forms/d/e/<FORM_ID>/formResponse'
+const GOOGLE_FORM_FIELDS = {
+  name: '',    // e.g. 'entry.123456789'
   email: '',
   phone: '',
   subject: '',
   message: ''
-})
+}
 
-const submitted = ref(false)
+const emptyForm = () => ({ name: '', email: '', phone: '', subject: '', message: '' })
+const form = ref(emptyForm())
+const sending = ref(false)
+const status = ref('') // '', 'sent', 'mailto', 'error'
 
-const submitForm = () => {
-  // Form submission logic would go here
-  // For now, just show success message
-  submitted.value = true
-  
-  // Reset form after 3 seconds
-  setTimeout(() => {
-    form.value = {
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
+function isGoogleFormConfigured() {
+  return GOOGLE_FORM_ACTION.includes('/formResponse') &&
+    Object.values(GOOGLE_FORM_FIELDS).every((id) => /^entry\.\d+$/.test(id))
+}
+
+function openEmailDraft() {
+  const { name, email, phone, subject, message } = form.value
+  const body = [
+    message,
+    '',
+    '---',
+    `Name: ${name}`,
+    `Email: ${email}`,
+    phone ? `Phone: ${phone}` : ''
+  ].filter((line) => line !== '').join('\n')
+  window.location.href =
+    `mailto:${SCHOOL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+async function submitForm() {
+  status.value = ''
+
+  if (!isGoogleFormConfigured()) {
+    openEmailDraft()
+    status.value = 'mailto'
+    return
+  }
+
+  sending.value = true
+  try {
+    const data = new URLSearchParams()
+    for (const [key, entryId] of Object.entries(GOOGLE_FORM_FIELDS)) {
+      data.append(entryId, form.value[key])
     }
-    submitted.value = false
-  }, 3000)
+    // Google Forms doesn't send CORS headers; 'no-cors' still delivers the response
+    await fetch(GOOGLE_FORM_ACTION, { method: 'POST', mode: 'no-cors', body: data })
+    status.value = 'sent'
+    form.value = emptyForm()
+  } catch {
+    status.value = 'error'
+  } finally {
+    sending.value = false
+  }
 }
 </script>

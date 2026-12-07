@@ -3,21 +3,21 @@
     <!-- Page Header -->
     <section class="bg-navy text-white pb-28 pt-32">
       <div class="container mx-auto px-4 text-center">
-        <h1 class="text-5xl font-bold mb-4" data-aos="fade-down">Academics</h1>
-        <p class="text-xl text-gray-300" data-aos="fade-up">Excellence in Education</p>
+        <h1 class="text-5xl font-bold mb-4">Academics</h1>
+        <p class="text-xl text-gray-300">Excellence in Education</p>
       </div>
     </section>
 
     <!-- Academic Departments -->
     <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
-        <h2 class="text-4xl font-bold text-navy text-center mb-12" data-aos="fade-up">Academic Departments</h2>
+        <h2 class="text-4xl font-bold text-navy text-center mb-12">Academic Departments</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           <div 
             v-for="(department, index) in departments" 
             :key="index"
             class="bg-gray-50 rounded-lg p-6 hover:shadow-xl transition-all duration-300 border-t-4 border-muted-red"
-            data-aos="fade-up"
+           
             :data-aos-delay="index * 100"
           >
             <div class="w-12 h-12 bg-navy rounded-lg flex items-center justify-center mb-4">

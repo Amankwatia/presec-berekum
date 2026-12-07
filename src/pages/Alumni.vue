@@ -11,16 +11,16 @@
       </div>
 
       <div class="relative container mx-auto px-4 text-center">
-        <p class="text-presec-red font-semibold tracking-widest uppercase text-sm mb-3" data-aos="fade-down">
+        <p class="text-presec-red font-semibold tracking-widest uppercase text-sm mb-3">
           Old Students Community
         </p>
-        <h1 class="text-4xl md:text-6xl font-bold mb-6" data-aos="fade-down" data-aos-delay="50">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">
           Alumni Community
         </h1>
-        <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="100">
+        <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10">
           Connecting past students, celebrating achievements, and supporting the future of PRESEC Berekum.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="150">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a
             href="#register"
             @click.prevent="scrollTo('register')"
@@ -456,7 +456,7 @@
     <section class="py-16 bg-white">
       <div class="container mx-auto px-4 max-w-6xl">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div data-aos="fade-right">
+          <div data-aos="fade-up">
             <h2 class="text-4xl font-bold text-navy mb-6">Become a Mentor</h2>
             <p class="text-gray-700 leading-relaxed mb-6">
               Your experience is valuable. Guide current students through their academic and career journeys.
@@ -480,7 +480,7 @@
             </a>
           </div>
 
-          <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+          <div class="grid grid-cols-2 gap-4" data-aos="fade-up">
             <div
               v-for="(stat, i) in mentorStats"
               :key="stat.label"

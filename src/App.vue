@@ -3,7 +3,7 @@
     <Navbar />
     <main>
       <router-view v-slot="{ Component }">
-        <transition name="page" mode="out-in">
+        <transition name="page" mode="out-in" @after-enter="refreshAnimations">
           <component :is="Component" />
         </transition>
       </router-view>
@@ -17,19 +17,28 @@ import { onMounted } from 'vue'
 import Navbar from './components/Navbar.vue'
 import Footer from './components/Footer.vue'
 
+let aos = null
+
 // Initialize AOS animations
 onMounted(() => {
-  if (typeof window !== 'undefined') {
-    import('aos').then((AOS) => {
-      AOS.default.init({
-        duration: 800,
-        easing: 'ease-in-out',
-        once: true,
-        offset: 100
-      })
+  if (typeof window === 'undefined') return
+  import('aos').then(({ default: AOS }) => {
+    aos = AOS
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true,
+      offset: 40
     })
-  }
+    AOS.refreshHard()
+  })
 })
+
+// Re-scan once each new page has finished its enter transition, so its
+// content is not left hidden (opacity 0) until the visitor scrolls.
+function refreshAnimations() {
+  aos?.refreshHard()
+}
 </script>
 
 <style>

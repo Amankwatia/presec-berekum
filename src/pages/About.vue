@@ -3,8 +3,8 @@
     <!-- Page Header -->
     <section class="bg-navy text-white pb-28 pt-32">
       <div class="container mx-auto px-4 text-center">
-        <h1 class="text-5xl font-bold mb-4" data-aos="fade-down">About PRESEC, Berekum</h1>
-        <p class="text-xl text-gray-300" data-aos="fade-up">Our Heritage, Our Mission, Our Vision</p>
+        <h1 class="text-5xl font-bold mb-4">About PRESEC, Berekum</h1>
+        <p class="text-xl text-gray-300">Our Heritage, Our Mission, Our Vision</p>
       </div>
     </section>
 
@@ -12,7 +12,7 @@
     <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <div class="text-center p-8 rounded-lg bg-gray-50 hover:shadow-xl transition-shadow duration-300" data-aos="fade-up">
+          <div class="text-center p-8 rounded-lg bg-gray-50 hover:shadow-xl transition-shadow duration-300">
             <div class="w-16 h-16 bg-navy rounded-full flex items-center justify-center mx-auto mb-4">
               <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -24,7 +24,7 @@
             </p>
           </div>
 
-          <div class="text-center p-8 rounded-lg bg-gray-50 hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="100">
+          <div class="text-center p-8 rounded-lg bg-gray-50 hover:shadow-xl transition-shadow duration-300">
             <div class="w-16 h-16 bg-navy rounded-full flex items-center justify-center mx-auto mb-4">
               <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
