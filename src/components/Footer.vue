@@ -7,14 +7,14 @@
           <h3 class="text-xl font-bold mb-4">PRESEC, Berekum</h3>
           <p class="text-gray-300 text-sm leading-relaxed">
             Shaping minds for a brighter tomorrow through academic excellence, 
-            discipline, and innovation. Guided by determination and perseverance.
+            discipline, and innovation. Development through determination.
           </p>
         </div>
 
         <!-- Quick Links -->
         <div>
           <h3 class="text-xl font-bold mb-4">Quick Links</h3>
-          <ul class="space-y-2">
+          <ul class="grid grid-cols-2 gap-x-6 gap-y-2">
             <li v-for="link in quickLinks" :key="link.path">
               <router-link 
                 :to="link.path" 
@@ -41,8 +41,8 @@
               <svg class="w-5 h-5 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
               </svg>
-              <a href="mailto:brightamankwatia@gmail.com" class="hover:text-muted-red transition-colors">
-                info@presecberekum.edu.gh
+              <a href="mailto:presecbkm@gmail.com" class="hover:text-muted-red transition-colors">
+                presecbkm@gmail.com
               </a>
             </li>
             <li class="flex items-center">
@@ -57,14 +57,14 @@
 
           <!-- Social Media Links -->
           <div class="flex space-x-4 mt-4">
-            <a href="#" class="hover:text-muted-red transition-colors" aria-label="Facebook">
+            <a href="https://web.facebook.com/profile.php?id=61592733478193" target="_blank" rel="noopener noreferrer" class="hover:text-muted-red transition-colors" aria-label="Facebook">
               <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
               </svg>
             </a>
-            <a href="#" class="hover:text-muted-red transition-colors" aria-label="Twitter">
+            <a href="https://x.com/presec_bkm" target="_blank" rel="noopener noreferrer" class="hover:text-muted-red transition-colors" aria-label="X (Twitter)">
               <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
             <a href="https://www.tiktok.com/@presec_bkm" target="_blank" rel="noopener noreferrer" class="hover:text-muted-red transition-colors" aria-label="TikTok">
@@ -93,6 +93,9 @@ const quickLinks = [
   { name: 'About Us', path: '/about' },
   { name: 'Academics', path: '/academics' },
   { name: 'Admissions', path: '/admissions' },
+  { name: 'Gallery', path: '/gallery' },
+  { name: 'News & Events', path: '/news' },
+  { name: 'Alumni', path: '/alumni' },
   { name: 'Contact', path: '/contact' }
 ]
 </script>

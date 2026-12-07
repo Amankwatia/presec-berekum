@@ -15,7 +15,7 @@
     <!-- Navigation Arrows -->
     <button
       type="button"
-      class="absolute left-4 md:left-10 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 backdrop-blur-sm transition"
+      class="absolute left-4 md:left-10 bottom-14 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 backdrop-blur-sm transition"
       @click="prevSlide"
       aria-label="Previous slide"
     >
@@ -25,7 +25,7 @@
     </button>
     <button
       type="button"
-      class="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 backdrop-blur-sm transition"
+      class="absolute right-4 md:right-10 bottom-14 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 backdrop-blur-sm transition"
       @click="nextSlide"
       aria-label="Next slide"
     >
@@ -71,25 +71,26 @@
         </div>
       </transition>
 
-      <!-- Slide Indicators -->
-      <div class="absolute bottom-20 left-1/2 -translate-x-1/2 flex items-center gap-3">
-        <button
-          v-for="(slide, index) in slides"
-          :key="slide.id"
-          type="button"
-          class="w-3 h-3 rounded-full transition"
-          :class="currentSlide === index ? 'bg-white' : 'bg-white/40 hover:bg-white/70'"
-          @click="goToSlide(index)"
-          :aria-label="`Go to slide ${index + 1}`"
-        ></button>
-      </div>
+    </div>
 
-      <!-- Scroll Indicator -->
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
-      </div>
+    <!-- Slide Indicators -->
+    <div class="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+      <button
+        v-for="(slide, index) in slides"
+        :key="slide.id"
+        type="button"
+        class="w-3 h-3 rounded-full transition"
+        :class="currentSlide === index ? 'bg-white' : 'bg-white/40 hover:bg-white/70'"
+        @click="goToSlide(index)"
+        :aria-label="`Go to slide ${index + 1}`"
+      ></button>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
     </div>
   </section>
 </template>
@@ -105,7 +106,7 @@ import heroAlumni from '@/assets/hero/gath3.jpg'
 const props = defineProps({
   motto: {
     type: String,
-    default: 'Determination and Perseverance'
+    default: 'Development Through Determination'
   },
   tagline: {
     type: String,

@@ -44,13 +44,12 @@
               </svg>
             </div>
             <h3 class="text-2xl font-bold text-navy mb-4">Core Values</h3>
-            <ul class="text-gray-700 space-y-2">
-              <li class="font-semibold">• Dedication</li>
-              <li class="font-semibold">• Integrity</li>
-              <li class="font-semibold">• Discipline</li>
-              <li class="font-semibold">• Humility</li>
-              <li class="font-semibold">• Discipleship</li>
-              <li class="font-semibold">• Commitment</li>
+            <ul class="flex flex-wrap justify-center gap-2">
+              <li
+                v-for="value in coreValues"
+                :key="value"
+                class="rounded-full bg-white px-3 py-1 text-sm font-semibold text-navy ring-1 ring-navy/15"
+              >{{ value }}</li>
             </ul>
           </div>
         </div>
@@ -62,6 +61,12 @@
       <div class="container mx-auto px-4">
         <div class="max-w-4xl mx-auto">
           <h2 class="text-4xl font-bold text-navy text-center mb-8" data-aos="fade-up">Our History</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" data-aos="fade-up">
+            <div v-for="stat in stats" :key="stat.label" class="rounded-lg bg-white p-5 text-center shadow">
+              <p class="text-3xl font-bold text-navy">{{ stat.value }}</p>
+              <p class="mt-1 text-sm text-gray-600">{{ stat.label }}</p>
+            </div>
+          </div>
           <div class="bg-white rounded-lg shadow-lg p-8" data-aos="fade-up">
             <p class="text-lg text-gray-700 leading-relaxed mb-4">
               The idea of establishing Presbyterian Senior High School, Berekum, was mooted by Berekum Emmanuel Congregation of the Presbyterian Church of Ghana in 1992.  Owing to the unquestionable popularity of the idea, the Berekum District Session of the church endorsed it for the school to be established.  A committee, chaired by Mr. James Kwaku Tuah (educationist), was set up to fast-track arrangements to start the school.  The district minister of the church at that time, Rev. E. A. Asiedu, spearheaded all the activities with the committee's support.
@@ -70,7 +75,7 @@
               On the 4th of March, 1993, the school was opened under the acting headship of Mr. Asante Boahen, a university graduate and a member of the Emmanuel congregation of the Presbyterian Church of Ghana at Berekum.  Forty (40) students were enrolled in the General Arts Course.  There were only two (2) full-time teachers and fourteen (14) part-time teachers from two (2) sister schools in Berekum, namely, Berekum Secondary School and Berekum Training College.  The two (2) non-teaching staff members were the accountant and the typist.
             </p>
             <p class="text-lg text-gray-700 leading-relaxed">
-              As of the 2025/2026 academic year, the student population stood at three thousand four hundred and sixty-nine (3,498), comprising one thousand four hundred and eighty-four (1,484) males and two thousand and fourteen (2,014) females. The staff is currently one hundred and Eighty-seven (187). The teaching staff is one hundred and forty-five (145) made up of one hundred and nine (109) males and thirty-six (36) females, and forty-two (42) non-teaching staff comprising seventeen (17) males and twenty-five (25) females.
+              As of the 2025/2026 academic year, the student population stood at 3,498, comprising 1,484 males and 2,014 females. The school currently has 187 staff: 145 teaching staff (109 males and 36 females) and 42 non-teaching staff (17 males and 25 females).
             </p>
           </div>
         </div>
@@ -81,7 +86,7 @@
     <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
         <h2 class="text-4xl font-bold text-navy text-center mb-12" data-aos="fade-up">Our Leadership</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
           <div 
             v-for="(leader, index) in leadership" 
             :key="index"
@@ -107,7 +112,7 @@
       <div class="container mx-auto px-4">
         <div class="max-w-3xl mx-auto text-center">
           <h2 class="text-4xl font-bold mb-8" data-aos="fade-up">Our Motto</h2>
-          <p class="text-3xl italic mb-12" data-aos="fade-up">"Determination and Perseverance"</p>
+          <p class="text-3xl italic mb-12" data-aos="fade-up">"Development Through Determination"</p>
           <div class="bg-white/10 rounded-lg p-8 backdrop-blur-sm" data-aos="fade-up">
             <h3 class="text-2xl font-bold mb-4">School Anthem</h3>
             <p class="text-gray-300 italic">
@@ -122,6 +127,15 @@
 </template>
 
 <script setup>
+const coreValues = ['Dedication', 'Integrity', 'Discipline', 'Humility', 'Discipleship', 'Commitment']
+
+const stats = [
+  { value: '1993', label: 'Founded' },
+  { value: '3,498', label: 'Students' },
+  { value: '145', label: 'Teaching staff' },
+  { value: '42', label: 'Non-teaching staff' }
+]
+
 const leadership = [
   {
     name: 'Mrs. Rebecca Appiah-Mensah',
@@ -129,7 +143,7 @@ const leadership = [
     description: 'Leading with vision and dedication to academic excellence and student development.'
   },
   {
-    name: 'Mr Awuku Alexander',
+    name: 'Mr. Awuku Alexander',
     position: 'Assistant Headmaster (Academic)',
     description: 'Overseeing curriculum development and maintaining high academic standards.'
   },
@@ -139,7 +153,7 @@ const leadership = [
     description: 'Managing school operations and ensuring smooth administrative processes.'
   },
   {
-    name: 'Rev Asiamah Ernest',
+    name: 'Rev. Asiamah Ernest',
     position: 'Assistant Headmaster (Domestic)',
     description: 'Fostering a disciplined and respectful school environment for all students.'
   }

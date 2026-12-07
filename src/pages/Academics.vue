@@ -92,7 +92,7 @@
               data-aos="fade-up"
               :data-aos-delay="index * 100"
             >
-              <div :class="index % 2 === 0 ? 'md:text-right md:pr-8' : 'md:order-2 md:pl-8'" class="flex-1 mb-4 md:mb-0">
+              <div :class="index % 2 === 0 ? 'md:order-1 md:text-right md:pr-8' : 'md:order-3 md:pl-8'" class="flex-1 mb-4 md:mb-0">
                 <div class="bg-gray-50 rounded-lg p-6 shadow-lg">
                   <span class="inline-block bg-muted-red text-white px-3 py-1 rounded-full text-sm font-semibold mb-2">
                     {{ achievement.year }}
@@ -101,8 +101,8 @@
                   <p class="text-gray-700">{{ achievement.description }}</p>
                 </div>
               </div>
-              <div class="w-4 h-4 bg-muted-red rounded-full border-4 border-white shadow hidden md:block"></div>
-              <div class="flex-1"></div>
+              <div class="w-4 h-4 bg-muted-red rounded-full border-4 border-white shadow hidden md:block md:order-2 flex-shrink-0"></div>
+              <div class="flex-1 hidden md:block md:pl-8" :class="index % 2 === 0 ? 'md:order-3' : 'md:order-1'"></div>
             </div>
           </div>
         </div>

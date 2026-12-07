@@ -10,7 +10,7 @@
           <h2 class="text-4xl font-bold text-navy mb-6">Welcome to PRESEC, Berekum</h2>
           <p class="text-lg text-gray-700 leading-relaxed mb-8">
             PRESEC, Berekum, stands as a beacon of academic excellence and discipline in Ghana's educational landscape. 
-            Guided by the principles of <span class="font-semibold italic">Determination and Perseverance</span>, 
+            Guided by the principles of <span class="font-semibold italic">Development Through Determination</span>, 
             the school nurtures students to become responsible leaders and innovators in society. 
             We are committed to providing quality education that shapes character and builds futures.
           </p>
@@ -116,7 +116,7 @@
             <div class="aspect-w-4 aspect-h-3">
               <img :src="item.image" :alt="item.title" class="object-cover w-full h-full group-hover:scale-105 transition duration-500" />
             </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6 text-left text-white">
               <span class="inline-flex items-center gap-2 text-xs uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full mb-3">
                 <span class="h-1 w-1 rounded-full bg-muted-red"></span>
