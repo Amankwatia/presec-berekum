@@ -189,7 +189,7 @@ const stopAutoSlide = () => {
 
 const startAutoSlide = () => {
   if (!intervalId.value) {
-    intervalId.value = window.setInterval(nextSlide, 6000)
+    intervalId.value = window.setInterval(nextSlide, 4000)
   }
 }
 
