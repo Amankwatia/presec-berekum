@@ -61,10 +61,17 @@
       <div class="container mx-auto px-4">
         <div class="max-w-4xl mx-auto">
           <h2 class="text-4xl font-bold text-navy text-center mb-8" data-aos="fade-up">Our History</h2>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" data-aos="fade-up">
-            <div v-for="stat in stats" :key="stat.label" class="rounded-lg bg-white p-5 text-center shadow">
-              <p class="text-3xl font-bold text-navy">{{ stat.value }}</p>
-              <p class="mt-1 text-sm text-gray-600">{{ stat.label }}</p>
+          <div ref="statsRef" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div
+              v-for="(stat, index) in stats"
+              :key="stat.label"
+              class="stat-card rounded-lg bg-white p-5 text-center shadow"
+              :class="{ 'is-visible': statsVisible }"
+              :style="{ transitionDelay: `${index * 120}ms` }"
+            >
+              <p class="text-3xl font-bold text-navy tabular-nums">{{ format(stat, displayed[index]) }}</p>
+              <span class="stat-bar mx-auto mt-2 block h-0.5 rounded-full bg-muted-red" :style="{ transitionDelay: `${300 + index * 120}ms` }"></span>
+              <p class="mt-2 text-sm text-gray-600">{{ stat.label }}</p>
             </div>
           </div>
           <div class="bg-white rounded-lg shadow-lg p-8" data-aos="fade-up">
@@ -127,14 +134,60 @@
 </template>
 
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+
 const coreValues = ['Dedication', 'Integrity', 'Discipline', 'Humility', 'Discipleship', 'Commitment']
 
+// `from` is where the count-up starts (the year counts up from 1960, not 0)
 const stats = [
-  { value: '1993', label: 'Founded' },
-  { value: '3,498', label: 'Students' },
-  { value: '145', label: 'Teaching staff' },
-  { value: '42', label: 'Non-teaching staff' }
+  { value: 1993, from: 1960, label: 'Founded', isYear: true },
+  { value: 3498, from: 0, label: 'Students' },
+  { value: 145, from: 0, label: 'Teaching staff' },
+  { value: 42, from: 0, label: 'Non-teaching staff' }
 ]
+
+const format = (stat, n) => (stat.isYear ? String(n) : n.toLocaleString('en-US'))
+
+// Count the figures up once, when they first scroll into view
+const statsRef = ref(null)
+const statsVisible = ref(false)
+const displayed = ref(stats.map((s) => s.value))
+let observer = null
+let frame = null
+
+function countUp() {
+  const duration = 1800
+  const start = performance.now()
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3)
+  const step = (now) => {
+    const t = Math.min((now - start) / duration, 1)
+    displayed.value = stats.map((s) => Math.round(s.from + (s.value - s.from) * easeOut(t)))
+    if (t < 1) frame = requestAnimationFrame(step)
+  }
+  frame = requestAnimationFrame(step)
+}
+
+onMounted(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    statsVisible.value = true
+    return
+  }
+  displayed.value = stats.map((s) => s.from)
+  observer = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) {
+      statsVisible.value = true
+      countUp()
+      observer.disconnect()
+    }
+  }, { threshold: 0.4 })
+  observer.observe(statsRef.value)
+})
+
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  if (frame) cancelAnimationFrame(frame)
+})
 
 const leadership = [
   {
@@ -159,3 +212,38 @@ const leadership = [
   }
 ]
 </script>
+
+<style scoped>
+.stat-card {
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.stat-card.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.stat-card.is-visible:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px -5px rgb(0 31 63 / 0.15);
+  transition-delay: 0s !important;
+}
+
+.stat-bar {
+  width: 0;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-visible .stat-bar {
+  width: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .stat-bar {
+    transition: none;
+  }
+}
+</style>
