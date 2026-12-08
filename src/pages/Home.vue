@@ -151,48 +151,42 @@
             <h2 class="text-4xl font-bold text-navy">News &amp; Events</h2>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Latest news -->
-            <div class="lg:col-span-2">
-              <h3 class="text-lg font-bold text-navy mb-4">Latest News</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <NewsCard
-                  v-for="(item, index) in latest"
-                  :key="item.slug"
-                  :item="item"
-                  :featured="index === 0"
-                  :class="index === 0 ? 'sm:col-span-2' : ''"
-                  data-aos="fade-up"
-                  :data-aos-delay="index * 100"
-                />
-              </div>
-            </div>
+          <!-- 3 cards: the 2 newest stories + upcoming events -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <NewsCard
+              v-for="(item, index) in latest"
+              :key="item.slug"
+              :item="item"
+              data-aos="fade-up"
+              :data-aos-delay="index * 100"
+            />
 
-            <!-- Upcoming events -->
-            <aside data-aos="fade-up" data-aos-delay="150">
+            <aside
+              class="md:col-span-2 lg:col-span-1 flex flex-col bg-gray-50 rounded-xl ring-1 ring-navy/5 p-5"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
               <h3 class="text-lg font-bold text-navy mb-4">Upcoming Events</h3>
-              <div class="bg-gray-50 rounded-xl ring-1 ring-navy/5 p-5">
-                <ul v-if="events.length" class="divide-y divide-navy/10">
-                  <li v-for="event in events" :key="event.title + event.date" class="flex gap-4 py-4 first:pt-0 last:pb-0">
-                    <time
-                      :datetime="event.date"
-                      class="flex-shrink-0 w-14 h-14 rounded-lg bg-navy text-white flex flex-col items-center justify-center leading-none"
-                    >
-                      <span class="text-xl font-bold">{{ dayOf(event.date) }}</span>
-                      <span class="text-[0.65rem] font-semibold tracking-wider mt-1">{{ monthOf(event.date) }}</span>
-                    </time>
-                    <div class="min-w-0">
-                      <p class="font-semibold text-navy">{{ event.title }}</p>
-                      <p class="text-sm text-gray-600">{{ event.time }} · {{ event.location }}</p>
-                    </div>
-                  </li>
-                </ul>
-                <div v-else class="text-center py-6">
-                  <svg class="w-10 h-10 mx-auto text-navy/30 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                  <p class="text-gray-600 text-sm">No upcoming events right now.<br />Check back soon.</p>
-                </div>
+              <ul v-if="events.length" class="divide-y divide-navy/10">
+                <li v-for="event in events" :key="event.title + event.date" class="flex gap-4 py-4 first:pt-0 last:pb-0">
+                  <time
+                    :datetime="event.date"
+                    class="flex-shrink-0 w-14 h-14 rounded-lg bg-navy text-white flex flex-col items-center justify-center leading-none"
+                  >
+                    <span class="text-xl font-bold">{{ dayOf(event.date) }}</span>
+                    <span class="text-[0.65rem] font-semibold tracking-wider mt-1">{{ monthOf(event.date) }}</span>
+                  </time>
+                  <div class="min-w-0">
+                    <p class="font-semibold text-navy">{{ event.title }}</p>
+                    <p class="text-sm text-gray-600">{{ event.time }} · {{ event.location }}</p>
+                  </div>
+                </li>
+              </ul>
+              <div v-else class="flex-1 flex flex-col items-center justify-center text-center py-6">
+                <svg class="w-10 h-10 text-navy/30 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <p class="text-gray-600 text-sm">No upcoming events right now.<br />Check back soon.</p>
               </div>
             </aside>
           </div>
@@ -329,6 +323,6 @@ const featuredGallery = [
   }
 ]
 
-const latest = latestNews(3)
-const events = upcomingEvents(4)
+const latest = latestNews(2)
+const events = upcomingEvents(3)
 </script>
