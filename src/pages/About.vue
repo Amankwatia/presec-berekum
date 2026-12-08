@@ -93,21 +93,43 @@
     <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
         <h2 class="text-4xl font-bold text-navy text-center mb-12" data-aos="fade-up">Our Leadership</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-          <div 
-            v-for="(leader, index) in leadership" 
-            :key="index"
-            class="text-center" 
-            data-aos="zoom-in"
-            :data-aos-delay="index * 100"
+        <!-- Head of school -->
+        <div class="max-w-md mx-auto text-center" data-aos="zoom-in">
+          <div class="w-48 h-48 md:w-56 md:h-56 bg-gradient-to-br from-navy to-blue-900 rounded-full mx-auto mb-5 flex items-center justify-center ring-4 ring-muted-red/30 ring-offset-4 shadow-xl">
+            <svg class="w-24 h-24 md:w-28 md:h-28 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold text-navy mb-2">{{ head.name }}</h3>
+          <p class="inline-block bg-muted-red text-white text-sm font-semibold uppercase tracking-wider px-4 py-1 rounded-full mb-3">{{ head.position }}</p>
+          <p class="text-gray-600">{{ head.description }}</p>
+        </div>
+
+        <!-- Connector to the assistants (larger screens) -->
+        <div class="hidden md:block max-w-4xl mx-auto mt-10 mb-2" aria-hidden="true">
+          <div class="w-px h-8 bg-navy/20 mx-auto"></div>
+          <div class="h-px bg-navy/20 mx-[16.666%]"></div>
+          <div class="grid grid-cols-3">
+            <div v-for="n in assistants.length" :key="n" class="w-px h-8 bg-navy/20 mx-auto"></div>
+          </div>
+        </div>
+
+        <!-- Assistant heads -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 max-w-4xl mx-auto mt-12 md:mt-0">
+          <div
+            v-for="(leader, index) in assistants"
+            :key="leader.name"
+            class="text-center"
+            data-aos="fade-up"
+            :data-aos-delay="150 + index * 100"
           >
-            <div class="w-40 h-40 bg-gradient-to-br from-navy to-blue-900 rounded-full mx-auto mb-4 flex items-center justify-center">
-              <svg class="w-20 h-20 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <div class="w-32 h-32 bg-gradient-to-br from-navy to-blue-900 rounded-full mx-auto mb-4 flex items-center justify-center shadow-md">
+              <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
               </svg>
             </div>
-            <h3 class="text-xl font-bold text-navy mb-2">{{ leader.name }}</h3>
-            <p class="text-muted-red font-semibold mb-2">{{ leader.position }}</p>
+            <h3 class="text-lg font-bold text-navy mb-1">{{ leader.name }}</h3>
+            <p class="text-muted-red font-semibold text-sm mb-2">{{ leader.position }}</p>
             <p class="text-gray-600 text-sm">{{ leader.description }}</p>
           </div>
         </div>
@@ -211,6 +233,9 @@ const leadership = [
     description: 'Fostering a disciplined and respectful school environment for all students.'
   }
 ]
+
+// The first entry is the head of school; the rest are shown beneath
+const [head, ...assistants] = leadership
 </script>
 
 <style scoped>
