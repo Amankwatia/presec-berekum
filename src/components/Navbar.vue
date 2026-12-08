@@ -1,7 +1,7 @@
 <template>
   <!-- Outer shell: fixed so hero/content can bleed to the very top -->
   <div class="fixed left-0 right-0 top-0 z-50 px-3 pt-3 sm:px-4 md:px-6">
-    <nav class="mx-auto max-w-screen-xl overflow-hidden rounded-xl border-t-2 border-muted-red bg-white/80 shadow-md ring-1 ring-navy/10 backdrop-blur-md">
+    <nav class="mx-auto max-w-screen-xl overflow-hidden rounded-xl border-t-2 border-muted-red bg-white/95 shadow-md ring-1 ring-navy/10">
 
     <div class="flex h-[3.5rem] items-center justify-between px-5 md:px-6">
       <!-- Brand -->

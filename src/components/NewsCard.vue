@@ -9,8 +9,9 @@
           v-if="item.image"
           :src="item.image"
           :alt="item.title"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
           loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
         />
         <div v-else class="absolute inset-0 flex items-center justify-center">
           <img :src="logo" alt="" class="h-20 w-20 opacity-25" aria-hidden="true" />

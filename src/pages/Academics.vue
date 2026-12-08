@@ -117,7 +117,7 @@
           <div 
             v-for="(activity, index) in activities" 
             :key="index"
-            class="text-center p-6 bg-white/10 rounded-lg backdrop-blur-sm hover:bg-white/20 transition-all duration-300"
+            class="text-center p-6 bg-white/10 rounded-lg hover:bg-white/20 transition-all duration-300"
             data-aos="zoom-in"
             :data-aos-delay="index * 100"
           >

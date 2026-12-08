@@ -61,7 +61,7 @@
           <article
             v-for="programme in programmes"
             :key="programme.name"
-            class="rounded-2xl border border-navy/10 bg-white/90 backdrop-blur-sm p-6 md:p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            class="rounded-2xl border border-navy/10 bg-white p-6 md:p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             data-aos="fade-up"
             :data-aos-delay="programme.delay"
           >
@@ -114,7 +114,7 @@
             :data-aos-delay="index * 100"
           >
             <div class="aspect-w-4 aspect-h-3">
-              <img :src="item.image" :alt="item.title" class="object-cover w-full h-full group-hover:scale-105 transition duration-500" />
+              <img :src="item.image" :alt="item.title" loading="lazy" decoding="async" class="object-cover w-full h-full group-hover:scale-105 transition duration-500" />
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6 text-left text-white">

@@ -36,7 +36,7 @@
           <div
             v-for="(photo, index) in filteredPhotos"
             :key="index"
-            class="relative group cursor-pointer overflow-hidden rounded-2xl border border-navy/10 bg-white/80 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            class="relative group cursor-pointer overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             @click="openLightbox(index)"
             data-aos="zoom-in"
             :data-aos-delay="index * 50"
@@ -46,6 +46,8 @@
               <img
                 :src="photo.image"
                 :alt="photo.title"
+                loading="lazy"
+                decoding="async"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
             </div>

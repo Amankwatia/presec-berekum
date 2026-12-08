@@ -142,7 +142,7 @@
         <div class="max-w-3xl mx-auto text-center">
           <h2 class="text-4xl font-bold mb-8" data-aos="fade-up">Our Motto</h2>
           <p class="text-3xl italic mb-12" data-aos="fade-up">"Development Through Determination"</p>
-          <div class="bg-white/10 rounded-lg p-8 backdrop-blur-sm" data-aos="fade-up">
+          <div class="bg-white/10 rounded-lg p-8" data-aos="fade-up">
             <h3 class="text-2xl font-bold mb-4">School Anthem</h3>
             <p class="text-gray-300 italic">
               [School anthem lyrics would be displayed here - 
