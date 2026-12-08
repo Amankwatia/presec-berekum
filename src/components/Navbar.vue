@@ -29,7 +29,7 @@
           :key="link.path"
           :to="link.path"
           class="flex items-center border-b-2 border-transparent px-3.5 text-[0.8125rem] font-medium text-navy/55 transition-colors duration-150 hover:border-navy/20 hover:text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-muted-red/50"
-          exact-active-class="!border-muted-red !font-semibold !text-navy"
+          :class="{ '!border-muted-red !font-semibold !text-navy': isActive(link.path) }"
         >
           {{ link.name }}
         </router-link>
@@ -60,7 +60,7 @@
             :to="link.path"
             @click="closeMobileMenu"
             class="flex w-full items-center rounded-md px-4 py-2.5 text-sm font-medium text-navy/60 transition-colors hover:bg-navy/[0.04] hover:text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-muted-red/50"
-            exact-active-class="!bg-navy/[0.05] !font-semibold !text-navy"
+            :class="{ '!bg-navy/[0.05] !font-semibold !text-navy': isActive(link.path) }"
           >
             {{ link.name }}
           </router-link>
@@ -74,9 +74,15 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useRoute } from 'vue-router'
 import logo from '@/assets/presec-logo.svg'
 
 const mobileMenuOpen = ref(false)
+const route = useRoute()
+
+// A section stays highlighted on its sub-pages too (e.g. News on /news/<story>)
+const isActive = (path) =>
+  path === '/' ? route.path === '/' : route.path === path || route.path.startsWith(path + '/')
 
 const navLinks = [
   { name: 'Home', path: '/' },

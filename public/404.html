@@ -6,8 +6,10 @@
     <script>
       // Preserve full URL so the app can restore route on first load.
       sessionStorage.setItem('redirect', location.href)
-      var pathname = location.pathname.replace(/\/[^/]*$/, '/')
-      location.replace(location.origin + pathname)
+      // Send every unknown path back to the site root (/presec-berekum/),
+      // which restores the original route from sessionStorage.
+      var base = '/' + location.pathname.split('/')[1] + '/'
+      location.replace(location.origin + base)
     </script>
   </head>
   <body>

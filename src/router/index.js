@@ -5,6 +5,7 @@ import Academics from '../pages/Academics.vue'
 import Admissions from '../pages/Admissions.vue'
 import Gallery from '../pages/Gallery.vue'
 import News from '../pages/News.vue'
+import NewsStory from '../pages/NewsStory.vue'
 import Alumni from '../pages/Alumni.vue'
 import Contact from '../pages/Contact.vue'
 
@@ -61,6 +62,15 @@ const routes = [
     meta: {
       title: 'News & Events - PRESEC, Berekum',
       description: 'Stay updated with the latest news and events at PRESEC, Berekum.'
+    }
+  },
+  {
+    path: '/news/:slug',
+    name: 'NewsStory',
+    component: NewsStory,
+    meta: {
+      title: 'News - PRESEC, Berekum',
+      description: 'News from PRESEC, Berekum.'
     }
   },
   {

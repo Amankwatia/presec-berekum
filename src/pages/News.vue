@@ -11,46 +11,14 @@
     <!-- News Grid -->
     <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <article
-            v-for="(item, index) in newsItems"
-            :key="index"
-            class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
-           
-            :data-aos-delay="index * 100"
-          >
-            <!-- Featured Image Placeholder -->
-            <div class="h-48 bg-gradient-to-br from-navy to-blue-900 flex items-center justify-center relative">
-              <svg class="w-16 h-16 text-white opacity-30" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
-              </svg>
-              <div class="absolute top-3 left-3 bg-muted-red text-white px-3 py-1 rounded-full text-xs font-semibold">
-                {{ item.category }}
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6">
-              <div class="flex items-center text-gray-500 text-sm mb-3">
-                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
-                </svg>
-                {{ item.date }}
-              </div>
-              <h3 class="text-xl font-bold text-navy mb-3 hover:text-muted-red transition-colors">
-                {{ item.title }}
-              </h3>
-              <p class="text-gray-700 mb-4 line-clamp-3">
-                {{ item.description }}
-              </p>
-              <button class="text-muted-red hover:underline font-semibold inline-flex items-center">
-                Read More
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                </svg>
-              </button>
-            </div>
-          </article>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <NewsCard
+            v-for="(item, index) in news"
+            :key="item.slug"
+            :item="item"
+            data-aos="fade-up"
+            :data-aos-delay="(index % 3) * 100"
+          />
         </div>
       </div>
     </section>
@@ -59,18 +27,23 @@
     <section class="py-16 bg-gray-50">
       <div class="container mx-auto px-4">
         <h2 class="text-4xl font-bold text-navy text-center mb-12" data-aos="fade-up">Upcoming Events</h2>
-        <div class="max-w-4xl mx-auto space-y-6">
+        <div v-if="!events.length" class="max-w-2xl mx-auto text-center bg-white rounded-lg shadow p-8 text-gray-600" data-aos="fade-up">
+          No upcoming events right now. Please check back soon, or
+          <router-link to="/contact" class="text-muted-red font-semibold hover:underline">contact us</router-link>
+          for term dates.
+        </div>
+        <div v-else class="max-w-4xl mx-auto space-y-6">
           <div
-            v-for="(event, index) in upcomingEvents"
-            :key="index"
+            v-for="(event, index) in events"
+            :key="event.title + event.date"
             class="bg-white rounded-lg shadow-lg p-6 flex flex-col md:flex-row items-start md:items-center hover:shadow-xl transition-shadow duration-300"
             data-aos="fade-up"
             :data-aos-delay="index * 100"
           >
             <!-- Date Box -->
             <div class="flex-shrink-0 bg-muted-red text-white rounded-lg p-4 text-center mb-4 md:mb-0 md:mr-6">
-              <div class="text-3xl font-bold">{{ event.day }}</div>
-              <div class="text-sm">{{ event.month }}</div>
+              <div class="text-3xl font-bold">{{ dayOf(event.date) }}</div>
+              <div class="text-sm">{{ monthOf(event.date) }}</div>
             </div>
 
             <!-- Event Details -->
@@ -121,86 +94,9 @@
 </template>
 
 <script setup>
-const newsItems = [
-  {
-    title: 'PRESEC Berekum Wins Regional NSMQ',
-    description: 'Our brilliant science students have once again proven their mettle by emerging as champions in the regional edition of the National Science and Maths Quiz. The team displayed exceptional knowledge and quick thinking throughout the competition.',
-    date: 'November 10, 2025',
-    category: 'Achievement'
-  },
-  {
-    title: 'New ICT Lab Inaugurated',
-    description: 'The school has commissioned a state-of-the-art ICT laboratory equipped with 50 modern computers and high-speed internet connectivity. This facility will enhance digital literacy among students and prepare them for the technology-driven future.',
-    date: 'November 5, 2025',
-    category: 'Infrastructure'
-  },
-  {
-    title: '2026 Admissions Now Open',
-    description: 'Applications for the 2026 academic year are now being accepted. Prospective students are encouraged to complete their applications early. Visit our admissions page for more information on requirements and procedures.',
-    date: 'October 28, 2025',
-    category: 'Admissions'
-  },
-  {
-    title: 'Outstanding WASSCE Results',
-    description: 'PRESEC Berekum achieves a remarkable 98% pass rate in the 2025 WASSCE, with over 60% of students obtaining aggregate scores below 10. This outstanding performance reaffirms our commitment to academic excellence.',
-    date: 'October 20, 2025',
-    category: 'Achievement'
-  },
-  {
-    title: 'Alumni Homecoming 2025',
-    description: 'Join us for the annual alumni reunion on December 15th, 2025. Reconnect with old classmates, share memories, and celebrate the legacy of PRESEC, Berekum. Registration is now open on the alumni portal.',
-    date: 'October 15, 2025',
-    category: 'Event'
-  },
-  {
-    title: 'Inter-House Sports Festival',
-    description: 'The annual inter-house sports competition was a resounding success, with all four houses showcasing remarkable athletic talents. Red House emerged as the overall champion, claiming the coveted trophy.',
-    date: 'October 8, 2025',
-    category: 'Sports'
-  }
-]
+import NewsCard from '@/components/NewsCard.vue'
+import { sortedNews, upcomingEvents, dayOf, monthOf } from '@/data/news'
 
-const upcomingEvents = [
-  {
-    day: '15',
-    month: 'DEC',
-    title: 'Alumni Homecoming',
-    description: 'Annual reunion for all PRESEC Berekum alumni',
-    time: '10:00 AM - 5:00 PM',
-    location: 'School Campus'
-  },
-  {
-    day: '20',
-    month: 'DEC',
-    title: 'End of Year Concert',
-    description: 'Musical performances by students and special guests',
-    time: '6:00 PM - 9:00 PM',
-    location: 'School Auditorium'
-  },
-  {
-    day: '15',
-    month: 'JAN',
-    title: 'New Academic Year Begins',
-    description: 'Reporting day for all students',
-    time: '8:00 AM',
-    location: 'School Campus'
-  },
-  {
-    day: '20',
-    month: 'FEB',
-    title: 'Parents\' Day',
-    description: 'Meeting with parents and guardians',
-    time: '9:00 AM - 3:00 PM',
-    location: 'School Assembly Hall'
-  }
-]
+const news = sortedNews()
+const events = upcomingEvents()
 </script>
-
-<style scoped>
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-</style>

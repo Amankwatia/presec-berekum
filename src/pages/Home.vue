@@ -142,34 +142,63 @@
       </div>
     </section>
 
-    <!-- Announcements Section -->
+    <!-- News & Events (from src/data/news.js) -->
     <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
-        <h2 class="text-4xl font-bold text-navy text-center mb-12">Latest Announcements</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <div 
-            v-for="(announcement, index) in announcements" 
-            :key="index"
-            class="bg-gray-50 rounded-lg p-6 border-l-4 border-muted-red hover:shadow-lg transition-shadow duration-300"
-            data-aos="fade-up"
-            :data-aos-delay="index * 100"
-          >
-            <div class="flex items-center mb-3">
-              <span class="bg-muted-red text-white px-3 py-1 rounded-full text-xs font-semibold">
-                {{ announcement.date }}
-              </span>
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <span class="inline-block uppercase tracking-widest text-sm text-muted-red font-semibold mb-3">Stay Updated</span>
+            <h2 class="text-4xl font-bold text-navy">News &amp; Events</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Latest news -->
+            <div class="lg:col-span-2">
+              <h3 class="text-lg font-bold text-navy mb-4">Latest News</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <NewsCard
+                  v-for="(item, index) in latest"
+                  :key="item.slug"
+                  :item="item"
+                  :featured="index === 0"
+                  :class="index === 0 ? 'sm:col-span-2' : ''"
+                  data-aos="fade-up"
+                  :data-aos-delay="index * 100"
+                />
+              </div>
             </div>
-            <h3 class="text-xl font-bold text-navy mb-3">{{ announcement.title }}</h3>
-            <p class="text-gray-600 mb-4">{{ announcement.description }}</p>
-            <router-link 
-              to="/news"
-              class="text-muted-red hover:underline font-semibold inline-flex items-center"
-            >
-              Read More
-              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-              </svg>
-            </router-link>
+
+            <!-- Upcoming events -->
+            <aside data-aos="fade-up" data-aos-delay="150">
+              <h3 class="text-lg font-bold text-navy mb-4">Upcoming Events</h3>
+              <div class="bg-gray-50 rounded-xl ring-1 ring-navy/5 p-5">
+                <ul v-if="events.length" class="divide-y divide-navy/10">
+                  <li v-for="event in events" :key="event.title + event.date" class="flex gap-4 py-4 first:pt-0 last:pb-0">
+                    <time
+                      :datetime="event.date"
+                      class="flex-shrink-0 w-14 h-14 rounded-lg bg-navy text-white flex flex-col items-center justify-center leading-none"
+                    >
+                      <span class="text-xl font-bold">{{ dayOf(event.date) }}</span>
+                      <span class="text-[0.65rem] font-semibold tracking-wider mt-1">{{ monthOf(event.date) }}</span>
+                    </time>
+                    <div class="min-w-0">
+                      <p class="font-semibold text-navy">{{ event.title }}</p>
+                      <p class="text-sm text-gray-600">{{ event.time }} · {{ event.location }}</p>
+                    </div>
+                  </li>
+                </ul>
+                <div v-else class="text-center py-6">
+                  <svg class="w-10 h-10 mx-auto text-navy/30 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <p class="text-gray-600 text-sm">No upcoming events right now.<br />Check back soon.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="text-center mt-10">
+            <router-link to="/news" class="btn-secondary">View all news &amp; events</router-link>
           </div>
         </div>
       </div>
@@ -196,6 +225,8 @@
 
 <script setup>
 import HeroSection from '../components/HeroSection.vue'
+import NewsCard from '../components/NewsCard.vue'
+import { latestNews, upcomingEvents, dayOf, monthOf } from '@/data/news'
 
 import galleryAcademics from '@/assets/gallery/aboy2.jpg'
 import galleryCulture from '@/assets/gallery/setho4.jpg'
@@ -298,21 +329,6 @@ const featuredGallery = [
   }
 ]
 
-const announcements = [
-  {
-    date: 'Jan 5, 2026',
-    title: 'School Reopens for 2026 Academic Year',
-    description: 'PRESEC, Berekum warmly welcomes Form 3s and 2s back to campus for the start of the 2026 academic year. We look forward to another year of excellence and growth.'
-  },
-  {
-    date: 'Nov 5, 2025',
-    title: 'Science Fair Winners',
-    description: 'Congratulations to our students who excelled at the Regional Science Fair, bringing home multiple awards.'
-  },
-  {
-    date: 'Oct 28, 2025',
-    title: 'Alumni Homecoming',
-    description: 'Join us for our annual alumni reunion on December 15th. Reconnect with classmates and celebrate our legacy.'
-  }
-]
+const latest = latestNews(3)
+const events = upcomingEvents(4)
 </script>
