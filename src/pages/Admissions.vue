@@ -196,14 +196,6 @@ const admissionSteps = [
     description: 'Gather all required documents and submit them to the school administration office.'
   },
   {
-    title: 'Medical Examination',
-    description: 'Undergo a medical examination at an approved health facility and submit the report.'
-  },
-  {
-    title: 'Pay Fees',
-    description: 'Complete the payment of admission and other required fees as stipulated by the school.'
-  },
-  {
     title: 'Reporting Day',
     description: 'Report to school on the designated date with all necessary items as listed in the prospectus.'
   }
