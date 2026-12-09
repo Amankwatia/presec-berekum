@@ -84,19 +84,27 @@
             data-aos="fade-up"
             :data-aos-delay="i * 80"
           >
-            <!-- Image placeholder -->
-            <div class="h-44 bg-navy/10 flex items-center justify-center">
-              <svg class="w-20 h-20 text-navy/30" fill="currentColor" viewBox="0 0 24 24">
+            <!-- Photo (or placeholder until one is added) -->
+            <div class="h-56 bg-navy/10 flex items-center justify-center overflow-hidden">
+              <img
+                v-if="alumni.photo"
+                :src="alumni.photo"
+                :alt="alumni.name"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-top"
+              />
+              <svg v-else class="w-20 h-20 text-navy/30" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
               </svg>
             </div>
             <div class="p-5">
-              <div class="inline-block bg-navy text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">
+              <div v-if="alumni.yearGroup" class="inline-block bg-navy text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">
                 Class of {{ alumni.yearGroup }}
               </div>
               <h3 class="text-lg font-bold text-navy mb-1">{{ alumni.name }}</h3>
               <p class="text-presec-red font-medium text-sm mb-2">{{ alumni.profession }}</p>
-              <p class="text-gray-600 text-sm leading-relaxed">{{ alumni.achievement }}</p>
+              <p v-if="alumni.achievement" class="text-gray-600 text-sm leading-relaxed">{{ alumni.achievement }}</p>
             </div>
           </div>
         </div>
@@ -574,6 +582,7 @@
 
 <script setup>
 import { onBeforeUnmount, ref } from 'vue'
+import kyeremeFosu from '@/assets/alumni/kyereme-fosu.jpg'
 
 // ── Scroll helper ────────────────────────────────────────────────────
 function scrollTo(id) {
@@ -605,13 +614,14 @@ const communityFeatures = [
   }
 ]
 
-// ── Notable alumni placeholder data ─────────────────────────────────
+// ── Notable alumni ──────────────────────────────────────────────────
+// photo: import from src/assets/alumni/ (landscape head-and-shoulders crop).
+// yearGroup and achievement are optional: leave them out to hide them.
 const notableAlumni = [
   {
-    name: 'Alumni Name',
-    yearGroup: '2005',
-    profession: 'Medical Doctor',
-    achievement: 'Supporting health education and career guidance for students.'
+    name: 'Kyereme Fosu',
+    profession: 'Professional Teacher, Educational Administrator',
+    photo: kyeremeFosu
   },
   {
     name: 'Alumni Name',
