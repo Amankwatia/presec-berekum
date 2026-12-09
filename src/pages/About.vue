@@ -197,6 +197,10 @@ import assistantHeadAdministrationPhoto from '@/assets/staff/assistant-head-admi
 import assistantHeadDomesticPhoto from '@/assets/staff/assistant-head-domestic.jpg'
 import bursarPhoto from '@/assets/staff/bursar.jpg'
 import administratorPhoto from '@/assets/staff/administrator.jpg'
+import counsellorPhoto from '@/assets/staff/counsellor.jpg'
+import seniorHousemasterPhoto from '@/assets/staff/senior-housemaster.jpg'
+import seniorHousemistressPhoto from '@/assets/staff/senior-housemistress.jpg'
+import specialDutiesPhoto from '@/assets/staff/senior-housemaster-special-duties.jpg'
 
 const coreValues = ['Dedication', 'Integrity', 'Discipline', 'Humility', 'Discipleship', 'Commitment']
 
@@ -292,15 +296,15 @@ const staffGroups = [
     members: [
       { position: 'School Bursar', name: '', photo: bursarPhoto },
       { position: 'Administrator', name: '', photo: administratorPhoto },
-      { position: 'Counsellor', name: '', photo: null }
+      { position: 'Counsellor', name: '', photo: counsellorPhoto }
     ]
   },
   {
     title: 'Boarding & Student Welfare',
     members: [
-      { position: 'Senior Housemaster', name: '', photo: null },
-      { position: 'Senior Housemistress', name: '', photo: null },
-      { position: 'Senior Housemaster (Special Duties)', name: '', photo: null },
+      { position: 'Senior Housemaster', name: '', photo: seniorHousemasterPhoto },
+      { position: 'Senior Housemistress', name: '', photo: seniorHousemistressPhoto },
+      { position: 'Senior Housemaster (Special Duties)', name: '', photo: specialDutiesPhoto },
       { position: 'Matron', name: '', photo: null }
     ]
   }

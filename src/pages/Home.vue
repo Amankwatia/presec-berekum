@@ -36,8 +36,9 @@
             data-aos="zoom-in"
             :data-aos-delay="index * 100"
           >
-            <div class="h-48 bg-gradient-to-br from-navy to-blue-900 flex items-center justify-center">
-              <svg class="w-20 h-20 text-white opacity-50" fill="currentColor" viewBox="0 0 20 20">
+            <div class="h-48 bg-gradient-to-br from-navy to-blue-900 flex items-center justify-center overflow-hidden">
+              <img v-if="facility.photo" :src="facility.photo" :alt="facility.name" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <svg v-else class="w-20 h-20 text-white opacity-50" fill="currentColor" viewBox="0 0 20 20">
                 <path :d="facility.icon" :fill-rule="facility.fillRule || 'nonzero'"/>
               </svg>
             </div>
@@ -226,27 +227,35 @@ import galleryAcademics from '@/assets/gallery/aboy2.jpg'
 import galleryCulture from '@/assets/gallery/setho4.jpg'
 import galleryAwards from '@/assets/gallery/gathering.jpg'
 import galleryStudents from '@/assets/gallery/students.jpg'
+import scienceLabPhoto from '@/assets/facilities/science-lab.jpg'
+import dormitoriesPhoto from '@/assets/facilities/dormitories.jpg'
+import classroomsPhoto from '@/assets/facilities/classrooms.jpg'
+import ictLabPhoto from '@/assets/facilities/ict-lab.jpg'
 
 const facilities = [
   {
     name: 'Modern Classrooms',
+    photo: classroomsPhoto,
     description: 'Well-equipped learning spaces designed for interactive and engaging education.',
     icon: 'M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z'
   },
   {
     name: 'Science Laboratories',
+    photo: scienceLabPhoto,
     description: 'State-of-the-art labs for chemistry, physics, and biology experiments.',
     icon: 'M9 2a1 1 0 000 2h2a1 1 0 100-2H9z M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5z'
   },
   {
     name: 'Dormitories',
+    photo: dormitoriesPhoto,
     description: 'Comfortable and secure boarding facilities for residential students.',
     icon: 'M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z'
   },
   {
-    name: 'Sports Complex',
-    description: 'Extensive facilities for athletics, football, basketball, and other sports.',
-    icon: 'M5 2h10v1h2a1 1 0 011 1v2a4 4 0 01-3.6 3.98A5 5 0 0111 12.9V15h2a1 1 0 011 1v1H6v-1a1 1 0 011-1h2v-2.1A5 5 0 015.6 9.98 4 4 0 012 6V4a1 1 0 011-1h2V2zM4 5v1a2 2 0 001.1 1.79A5 5 0 015 7V5H4zm12 0h-1v2c0 .27-.03.53-.1.79A2 2 0 0016 6V5z',
+    name: 'ICT Laboratory',
+    photo: ictLabPhoto,
+    description: 'A modern computer lab with rows of workstations for ICT lessons and digital skills.',
+    icon: 'M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z',
     fillRule: 'evenodd'
   }
 ]
