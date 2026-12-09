@@ -133,6 +133,38 @@
             <p class="text-gray-600 text-sm">{{ leader.description }}</p>
           </div>
         </div>
+
+        <!-- Key staff: administration and boarding/welfare -->
+        <div class="max-w-6xl mx-auto mt-20 pt-14 border-t border-navy/10">
+          <h3 class="text-2xl md:text-3xl font-bold text-navy text-center mb-2" data-aos="fade-up">Administration &amp; Welfare</h3>
+          <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+            The staff who keep the school running and look after our students every day.
+          </p>
+          <div class="grid grid-cols-1 xl:grid-cols-[3fr_4fr] gap-14 xl:gap-10">
+            <div v-for="group in staffGroups" :key="group.title">
+              <h4 class="text-sm font-semibold uppercase tracking-widest text-muted-red text-center mb-8" data-aos="fade-up">{{ group.title }}</h4>
+              <div class="flex flex-wrap justify-center gap-x-6 xl:gap-x-4 gap-y-10">
+                <div
+                  v-for="(member, index) in group.members"
+                  :key="member.position"
+                  class="w-36 sm:w-40 xl:w-32 text-center"
+                  data-aos="fade-up"
+                  :data-aos-delay="index * 80"
+                >
+                  <div class="w-24 h-24 rounded-full mx-auto mb-4 overflow-hidden bg-gradient-to-br from-navy to-blue-900 flex items-center justify-center shadow-md">
+                    <img v-if="member.photo" :src="member.photo" :alt="member.name || member.position" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                    <svg v-else class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                    </svg>
+                  </div>
+                  <h5 v-if="member.name" class="font-bold text-navy leading-snug mb-2">{{ member.name }}</h5>
+                  <h5 v-else class="italic text-gray-400 leading-snug mb-2">Name coming soon</h5>
+                  <p class="inline-block bg-navy/5 text-navy text-xs font-semibold px-3 py-1 rounded-full ring-1 ring-navy/10">{{ member.position }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -236,6 +268,30 @@ const leadership = [
 
 // The first entry is the head of school; the rest are shown beneath
 const [head, ...assistants] = leadership
+
+// Key staff shown under the leadership.
+// To add someone: fill in `name` (e.g. 'Mrs. Ama Mensah'), and for a photo
+// put the image in src/assets/staff/, import it at the top of this script,
+// and set `photo` to it. Leave `name` empty to show "Name coming soon".
+const staffGroups = [
+  {
+    title: 'Administration & Support',
+    members: [
+      { position: 'School Bursar', name: '', photo: null },
+      { position: 'Administrator', name: '', photo: null },
+      { position: 'Counsellor', name: '', photo: null }
+    ]
+  },
+  {
+    title: 'Boarding & Student Welfare',
+    members: [
+      { position: 'Senior Housemaster', name: '', photo: null },
+      { position: 'Senior Housemistress', name: '', photo: null },
+      { position: 'Senior Housemaster (Special Duties)', name: '', photo: null },
+      { position: 'Matron', name: '', photo: null }
+    ]
+  }
+]
 </script>
 
 <style scoped>
