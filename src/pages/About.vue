@@ -193,6 +193,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import headmistressPhoto from '@/assets/staff/headmistress.jpg'
 import assistantHeadAcademicPhoto from '@/assets/staff/assistant-head-academic.jpg'
+import assistantHeadAdministrationPhoto from '@/assets/staff/assistant-head-administration.jpg'
 
 const coreValues = ['Dedication', 'Integrity', 'Discipline', 'Humility', 'Discipleship', 'Commitment']
 
@@ -264,6 +265,7 @@ const leadership = [
   {
     name: 'Mr. Dennis Opoku Mensah',
     position: 'Assistant Headmaster (Administration)',
+    photo: assistantHeadAdministrationPhoto,
     description: 'Managing school operations and ensuring smooth administrative processes.'
   },
   {
