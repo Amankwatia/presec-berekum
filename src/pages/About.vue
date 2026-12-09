@@ -196,6 +196,7 @@ import assistantHeadAcademicPhoto from '@/assets/staff/assistant-head-academic.j
 import assistantHeadAdministrationPhoto from '@/assets/staff/assistant-head-administration.jpg'
 import assistantHeadDomesticPhoto from '@/assets/staff/assistant-head-domestic.jpg'
 import bursarPhoto from '@/assets/staff/bursar.jpg'
+import administratorPhoto from '@/assets/staff/administrator.jpg'
 
 const coreValues = ['Dedication', 'Integrity', 'Discipline', 'Humility', 'Discipleship', 'Commitment']
 
@@ -290,7 +291,7 @@ const staffGroups = [
     title: 'Administration & Support',
     members: [
       { position: 'School Bursar', name: '', photo: bursarPhoto },
-      { position: 'Administrator', name: '', photo: null },
+      { position: 'Administrator', name: '', photo: administratorPhoto },
       { position: 'Counsellor', name: '', photo: null }
     ]
   },
