@@ -80,7 +80,7 @@
           <div
             v-for="(alumni, i) in notableAlumni"
             :key="alumni.name + i"
-            class="bg-white rounded-2xl overflow-hidden border border-navy/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            class="flex flex-col bg-white rounded-2xl overflow-hidden border border-navy/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
             data-aos="fade-up"
             :data-aos-delay="i * 80"
           >
@@ -98,13 +98,41 @@
                 <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
               </svg>
             </div>
-            <div class="p-5">
-              <div v-if="alumni.yearGroup" class="inline-block bg-navy text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">
+            <div class="p-5 flex flex-col flex-1">
+              <div v-if="alumni.yearGroup" class="self-start inline-block bg-navy text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">
                 Class of {{ alumni.yearGroup }}
               </div>
               <h3 class="text-lg font-bold text-navy mb-1">{{ alumni.name }}</h3>
               <p class="text-presec-red font-medium text-sm mb-2">{{ alumni.profession }}</p>
               <p v-if="alumni.achievement" class="text-gray-600 text-sm leading-relaxed">{{ alumni.achievement }}</p>
+
+              <!-- Contact links (optional) -->
+              <div v-if="alumni.email || alumni.website" class="mt-auto pt-4 flex flex-wrap gap-2">
+                <a
+                  v-if="alumni.email"
+                  :href="`mailto:${alumni.email}`"
+                  :aria-label="`Email ${alumni.name}`"
+                  class="inline-flex items-center gap-1.5 rounded-full bg-navy/5 px-3 py-1.5 text-xs font-semibold text-navy ring-1 ring-navy/10 hover:bg-navy hover:text-white transition"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                  Email
+                </a>
+                <a
+                  v-if="alumni.website"
+                  :href="websiteUrl(alumni.website)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  :aria-label="`${alumni.name}'s website`"
+                  class="inline-flex items-center gap-1.5 rounded-full bg-navy/5 px-3 py-1.5 text-xs font-semibold text-navy ring-1 ring-navy/10 hover:bg-navy hover:text-white transition"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9m-9 9a9 9 0 019-9"/>
+                  </svg>
+                  Website
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -617,7 +645,11 @@ const communityFeatures = [
 
 // ── Notable alumni ──────────────────────────────────────────────────
 // photo: import from src/assets/alumni/ (landscape head-and-shoulders crop).
-// yearGroup and achievement are optional: leave them out to hide them.
+// yearGroup, achievement, email and website are optional: leave them out to hide them.
+// email shows an "Email" button (opens their mail app); website shows a "Website"
+// button (e.g. 'www.example.com' or a LinkedIn link). Only add with their consent.
+const websiteUrl = (url) => (/^https?:\/\//i.test(url) ? url : `https://${url}`)
+
 const notableAlumni = [
   {
     name: 'Kyereme Fosu',
