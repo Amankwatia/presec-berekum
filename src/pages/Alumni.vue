@@ -660,7 +660,8 @@ const notableAlumni = [
   {
     name: 'Miller Maxwell Adu Takyi',
     profession: 'Lawyer, Public Administrator, Youth Leader, Political Activist',
-    photo: millerMaxwellAduTakyi
+    photo: millerMaxwellAduTakyi,
+    email: 'maxwelladutakyi@gmail.com'
   },
   {
     name: 'Alumni Name',
