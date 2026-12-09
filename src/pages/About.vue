@@ -95,8 +95,9 @@
         <h2 class="text-4xl font-bold text-navy text-center mb-12" data-aos="fade-up">Our Leadership</h2>
         <!-- Head of school -->
         <div class="max-w-md mx-auto text-center" data-aos="zoom-in">
-          <div class="w-48 h-48 md:w-56 md:h-56 bg-gradient-to-br from-navy to-blue-900 rounded-full mx-auto mb-5 flex items-center justify-center ring-4 ring-muted-red/30 ring-offset-4 shadow-xl">
-            <svg class="w-24 h-24 md:w-28 md:h-28 text-white" fill="currentColor" viewBox="0 0 20 20">
+          <div class="w-48 h-48 md:w-56 md:h-56 bg-gradient-to-br from-navy to-blue-900 rounded-full mx-auto mb-5 flex items-center justify-center overflow-hidden ring-4 ring-muted-red/30 ring-offset-4 shadow-xl">
+            <img v-if="head.photo" :src="head.photo" :alt="head.name" decoding="async" class="w-full h-full object-cover" />
+            <svg v-else class="w-24 h-24 md:w-28 md:h-28 text-white" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
             </svg>
           </div>
@@ -123,8 +124,9 @@
             data-aos="fade-up"
             :data-aos-delay="150 + index * 100"
           >
-            <div class="w-32 h-32 bg-gradient-to-br from-navy to-blue-900 rounded-full mx-auto mb-4 flex items-center justify-center shadow-md">
-              <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <div class="w-32 h-32 bg-gradient-to-br from-navy to-blue-900 rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden shadow-md">
+              <img v-if="leader.photo" :src="leader.photo" :alt="leader.name" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <svg v-else class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
               </svg>
             </div>
@@ -189,6 +191,7 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import headmistressPhoto from '@/assets/staff/headmistress.jpg'
 
 const coreValues = ['Dedication', 'Integrity', 'Discipline', 'Humility', 'Discipleship', 'Commitment']
 
@@ -243,10 +246,12 @@ onBeforeUnmount(() => {
   if (frame) cancelAnimationFrame(frame)
 })
 
+// photo: square head-and-shoulders crop in src/assets/staff/, imported above
 const leadership = [
   {
     name: 'Mrs. Rebecca Appiah-Mensah',
     position: 'Headmistress',
+    photo: headmistressPhoto,
     description: 'Leading with vision and dedication to academic excellence and student development.'
   },
   {
