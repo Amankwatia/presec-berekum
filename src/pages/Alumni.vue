@@ -620,6 +620,7 @@ const communityFeatures = [
 const notableAlumni = [
   {
     name: 'Kyereme Fosu',
+    yearGroup: '2001',
     profession: 'Professional Teacher, Educational Administrator',
     photo: kyeremeFosu
   },
