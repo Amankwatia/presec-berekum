@@ -250,7 +250,7 @@ const leadership = [
     description: 'Leading with vision and dedication to academic excellence and student development.'
   },
   {
-    name: 'Mr. Awuku Alexander',
+    name: 'Mr. John Duah',
     position: 'Assistant Headmaster (Academic)',
     description: 'Overseeing curriculum development and maintaining high academic standards.'
   },

@@ -583,6 +583,7 @@
 <script setup>
 import { onBeforeUnmount, ref } from 'vue'
 import kyeremeFosu from '@/assets/alumni/kyereme-fosu.jpg'
+import millerMaxwellAduTakyi from '@/assets/alumni/miller-maxwell-adu-takyi.jpg'
 
 // ── Scroll helper ────────────────────────────────────────────────────
 function scrollTo(id) {
@@ -625,10 +626,9 @@ const notableAlumni = [
     photo: kyeremeFosu
   },
   {
-    name: 'Alumni Name',
-    yearGroup: '2010',
-    profession: 'Software Engineer',
-    achievement: 'Mentoring students in technology and innovation programmes.'
+    name: 'Miller Maxwell Adu Takyi',
+    profession: 'Lawyer, Public Administrator, Youth Leader, Political Activist',
+    photo: millerMaxwellAduTakyi
   },
   {
     name: 'Alumni Name',
