@@ -96,7 +96,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 
-import heroCampus from '@/assets/hero/gathering.jpg'
+import heroCampus from '@/assets/hero/students-admin-block.jpg'
 import heroStem from '@/assets/hero/aboy2.jpg'
 import heroLife from '@/assets/hero/setho4.jpg'
 import heroAlumni from '@/assets/hero/gath3.jpg'
@@ -119,7 +119,7 @@ const slides = [
     subtitle: props.motto,
     description: props.tagline,
     image: heroCampus,
-    alt: 'Abstract illustration inspired by PRESEC Berekum campus',
+    alt: 'PRESEC Berekum students in uniform in front of the Administration Block',
     badge: 'Academic Excellence',
     primaryCta: { label: 'Discover Our Story', to: '/about' },
     secondaryCta: { label: 'Apply Now', to: '/admissions' }
