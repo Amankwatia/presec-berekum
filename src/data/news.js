@@ -38,18 +38,6 @@ export const newsItems = [
      ]
    },
   {
-    slug: 'presec-berekum-wins-regional-nsmq',
-    title: 'PRESEC Berekum Wins Regional NSMQ',
-    date: '2025-11-10',
-    category: 'Achievement',
-    summary:
-      'Our brilliant science students have once again proven their mettle by emerging as champions in the regional edition of the National Science and Maths Quiz.',
-    body: [
-      'Our brilliant science students have once again proven their mettle by emerging as champions in the regional edition of the National Science and Maths Quiz.',
-      'The team displayed exceptional knowledge and quick thinking throughout the competition.'
-    ]
-  },
-  {
     slug: 'new-ict-lab-inaugurated',
     title: 'New ICT Lab Inaugurated',
     date: '2025-11-05',

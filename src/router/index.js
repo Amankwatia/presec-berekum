@@ -8,88 +8,65 @@ import News from '../pages/News.vue'
 import NewsStory from '../pages/NewsStory.vue'
 import Alumni from '../pages/Alumni.vue'
 import Contact from '../pages/Contact.vue'
+import { pages, SITE_URL, SITE_NAME } from '../seo/pages'
 
 const routes = [
   {
     path: '/',
     name: 'Home',
     component: Home,
-    meta: {
-      title: 'PRESEC, Berekum - Home',
-      description: 'Welcome to PRESEC, Berekum - A beacon of academic excellence and discipline in Ghana.'
-    }
+    meta: pages['/']
   },
   {
     path: '/about',
     name: 'About',
     component: About,
-    meta: {
-      title: 'About Us - PRESEC, Berekum',
-      description: 'Learn about our mission, vision, and the rich history of PRESEC, Berekum.'
-    }
+    meta: pages['/about']
   },
   {
     path: '/academics',
     name: 'Academics',
     component: Academics,
-    meta: {
-      title: 'Academics - PRESEC, Berekum',
-      description: 'Explore our academic programs, departments, and achievements.'
-    }
+    meta: pages['/academics']
   },
   {
     path: '/admissions',
     name: 'Admissions',
     component: Admissions,
-    meta: {
-      title: 'Admissions - PRESEC, Berekum',
-      description: 'Learn about the admission process and requirements for PRESEC, Berekum.'
-    }
+    meta: pages['/admissions']
   },
   {
     path: '/gallery',
     name: 'Gallery',
     component: Gallery,
-    meta: {
-      title: 'Gallery - PRESEC, Berekum',
-      description: 'View photos from our campus, events, and student activities.'
-    }
+    meta: pages['/gallery']
   },
   {
     path: '/news',
     name: 'News',
     component: News,
-    meta: {
-      title: 'News & Events - PRESEC, Berekum',
-      description: 'Stay updated with the latest news and events at PRESEC, Berekum.'
-    }
+    meta: pages['/news']
   },
   {
     path: '/news/:slug',
     name: 'NewsStory',
     component: NewsStory,
     meta: {
-      title: 'News - PRESEC, Berekum',
-      description: 'News from PRESEC, Berekum.'
+      title: `News | ${SITE_NAME}`,
+      description: `News from ${SITE_NAME}.`
     }
   },
   {
     path: '/alumni',
     name: 'Alumni',
     component: Alumni,
-    meta: {
-      title: 'Alumni - PRESEC, Berekum',
-      description: 'Connect with the PRESEC Berekum alumni community. Register, network, mentor and support the school.'
-    }
+    meta: pages['/alumni']
   },
   {
     path: '/contact',
     name: 'Contact',
     component: Contact,
-    meta: {
-      title: 'Contact Us - PRESEC, Berekum',
-      description: 'Get in touch with PRESEC, Berekum. We would love to hear from you.'
-    }
+    meta: pages['/contact']
   }
 ]
 
@@ -105,17 +82,18 @@ const router = createRouter({
   }
 })
 
-// Update document title and meta tags on route change
-router.beforeEach((to, from, next) => {
-  document.title = to.meta.title || 'PRESEC, Berekum'
-  
-  // Update meta description
-  const metaDescription = document.querySelector('meta[name="description"]')
-  if (metaDescription) {
-    metaDescription.setAttribute('content', to.meta.description || '')
-  }
-  
-  next()
+// Update the title, description and page address on every page change
+const setMeta = (selector, attr, value) => {
+  const el = document.querySelector(selector)
+  if (el) el.setAttribute(attr, value)
+}
+
+router.beforeEach((to) => {
+  document.title = to.meta.title || SITE_NAME
+  setMeta('meta[name="description"]', 'content', to.meta.description || '')
+  const url = SITE_URL + (to.path === '/' ? '/' : to.path.replace(/\/$/, ''))
+  setMeta('link[rel="canonical"]', 'href', url)
+  setMeta('meta[property="og:url"]', 'content', url)
 })
 
 export default router

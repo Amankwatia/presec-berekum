@@ -100,8 +100,8 @@ const encodedUrl = computed(() => encodeURIComponent(pageUrl.value))
 
 watchEffect(() => {
   document.title = story.value
-    ? `${story.value.title} - PRESEC, Berekum`
-    : 'Story not found - PRESEC, Berekum'
+    ? `${story.value.title} | PRESEC, Berekum`
+    : 'Story not found | PRESEC, Berekum'
   const meta = document.querySelector('meta[name="description"]')
   if (meta && story.value) meta.setAttribute('content', story.value.summary)
 })
