@@ -41,17 +41,22 @@
               <svg class="w-5 h-5 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
               </svg>
-              <a href="mailto:presecbkm@gmail.com" class="hover:text-muted-red transition-colors">
-                presecbkm@gmail.com
+              <a href="mailto:presbyberekumshs@ges.gov.gh" class="hover:text-muted-red transition-colors">
+                presbyberekumshs@ges.gov.gh
               </a>
             </li>
-            <li class="flex items-center">
-              <svg class="w-5 h-5 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <li class="flex items-start">
+              <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
               </svg>
-              <a href="tel:+233540538403" class="hover:text-muted-red transition-colors">
-                +233 540 538 403
-              </a>
+              <span class="flex flex-col">
+                <a href="tel:+233352196098" class="hover:text-muted-red transition-colors">
+                  +233 352 196 098
+                </a>
+                <a href="tel:+233540538403" class="hover:text-muted-red transition-colors">
+                  +233 540 538 403
+                </a>
+              </span>
             </li>
           </ul>
 
@@ -78,7 +83,7 @@
 
       <!-- Copyright -->
       <div class="border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
-        <p>&copy; {{ currentYear }} PRESEC, Berekum | All rights reserved | Powered by Bright Amankwatia</p>
+        <p>&copy; {{ currentYear }} PRESEC, Berekum | All rights reserved | Powered by <a href="https://brightamankwatia.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-muted-red transition-colors">brightamankwatia.com</a> | ICT Department</p>
       </div>
     </div>
   </footer>

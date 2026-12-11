@@ -123,9 +123,13 @@
           <p class="text-lg mb-6 text-gray-200">
             Get detailed information about our programs, facilities, and admission procedures.
           </p>
-          <button class="btn-primary">
+          <a
+            :href="prospectusUrl"
+            download="PRESEC-Berekum-Prospectus.pdf"
+            class="btn-primary inline-block"
+          >
             Download Prospectus (PDF)
-          </button>
+          </a>
         </div>
       </div>
     </section>
@@ -172,6 +176,8 @@
 </template>
 
 <script setup>
+// Prospectus PDF lives in public/; BASE_URL keeps the link working if the site's base path changes
+const prospectusUrl = `${import.meta.env.BASE_URL}presec-berekum-prospectus.pdf`
 const admissionSteps = [
   {
     title: 'Complete BECE',

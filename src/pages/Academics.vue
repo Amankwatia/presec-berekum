@@ -56,6 +56,7 @@
                   <li>• Science</li>
                   <li>• Social Studies</li>
                   <li>• Information & Communication Technology</li>
+                  <li>• Physical Education & Health</li>
                 </ul>
               </div>
               <div>
@@ -160,36 +161,36 @@ const departments = [
     name: 'Mathematics',
     description: 'Excellence in numerical and logical reasoning',
     icon: 'M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-2 0c0 .993-.241 1.929-.668 2.754l-1.524-1.525a3.997 3.997 0 00.078-2.183l1.562-1.562C15.802 8.249 16 9.1 16 10zm-5.165 3.913l1.58 1.58A5.98 5.98 0 0110 16a5.976 5.976 0 01-2.516-.552l1.562-1.562a4.006 4.006 0 001.789.027zm-4.677-2.796a4.002 4.002 0 01-.041-2.08l-.08.08-1.53-1.533A5.98 5.98 0 004 10c0 .954.223 1.856.619 2.657l1.54-1.54zm1.088-6.45A5.974 5.974 0 0110 4c.954 0 1.856.223 2.657.619l-1.54 1.54a4.002 4.002 0 00-2.346.033L7.246 4.668zM12 10a2 2 0 11-4 0 2 2 0 014 0z',
-    subjects: ['Core Mathematics', 'Elective Mathematics']
+    subjects: ['Mathematics', 'Add Mathematics']
   },
   {
     name: 'ICT & Computer Science',
     description: 'Preparing students for the digital age',
     icon: 'M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5z',
-    subjects: ['ICT', 'Computer Studies', 'Programming', 'Web Development']
+    subjects: ['ICT', 'Computing', 'Programming', 'Web Development']
   }
 ]
 
 const achievements = [
   {
-    year: '2024',
-    title: 'Regional NSMQ Champions',
-    description: 'Our science team emerged as regional champions in the National Science and Maths Quiz.'
+    year: '2026',
+    title: 'Berekum East Debate Champions',
+    description: 'PRESEC, Berekum emerged as winners of the inter-school SHS debate competition.'
   },
   {
-    year: '2023',
+    year: '2016 to date',
     title: '100% WASSCE Pass Rate',
     description: 'Achieved a perfect pass rate in the West African Senior School Certificate Examination.'
   },
   {
-    year: '2022',
-    title: 'Best School Award',
-    description: 'Recognized as the Best Senior High School in the Bono Region for academic excellence.'
+    year: '2025',
+    title: 'NSMQ 1/8th Stage',
+    description: 'Our science team reached the one-eighth stage at the National Science and Maths Quiz.'
   },
   {
-    year: '2021',
-    title: 'National Debate Champions',
-    description: 'Won the National Inter-School Debate Competition, showcasing exceptional oratory skills.'
+    year: '2025',
+    title: 'National Independence Day Debate Champions',
+    description: 'Won the National Independent Day Inter-School Debate Competition for Berekum East.'
   }
 ]
 

@@ -26,6 +26,18 @@ export const newsItems = [
       'PRESEC, Berekum warmly welcomes Form 3s and 2s back to campus for the start of the 2026 academic year. We look forward to another year of excellence and growth.'
   },
   {
+     slug: '2026-admissions-now-open',
+     title: '2026 Admissions Now Open',
+     date: '2025-10-28',
+     category: 'Admissions',
+     summary:
+       'Applications for the 2026 academic year are now being accepted. Prospective students are encouraged to complete their applications early.',
+     body: [
+       'Applications for the 2026 academic year are now being accepted. Prospective students are encouraged to complete their applications early.',
+       'Visit our admissions page for more information on requirements and procedures.'
+     ]
+   },
+  {
     slug: 'presec-berekum-wins-regional-nsmq',
     title: 'PRESEC Berekum Wins Regional NSMQ',
     date: '2025-11-10',
@@ -56,18 +68,6 @@ export const newsItems = [
     category: 'Achievement',
     summary:
       'Congratulations to our students who excelled at the Regional Science Fair, bringing home multiple awards.'
-  },
-  {
-    slug: '2026-admissions-now-open',
-    title: '2026 Admissions Now Open',
-    date: '2025-10-28',
-    category: 'Admissions',
-    summary:
-      'Applications for the 2026 academic year are now being accepted. Prospective students are encouraged to complete their applications early.',
-    body: [
-      'Applications for the 2026 academic year are now being accepted. Prospective students are encouraged to complete their applications early.',
-      'Visit our admissions page for more information on requirements and procedures.'
-    ]
   },
   {
     slug: 'outstanding-wassce-results',

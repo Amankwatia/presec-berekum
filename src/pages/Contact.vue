@@ -44,8 +44,8 @@
                 <div>
                   <h3 class="font-bold text-navy mb-1">Phone</h3>
                   <p class="text-gray-700">
-                    <a href="tel:+233540538403" class="hover:text-muted-red transition-colors">+233 540 538 403</a><br>
-                    <a href="tel:+233507190086" class="hover:text-muted-red transition-colors">+233 507 190 086</a>
+                    <a href="tel:+233352196098" class="hover:text-muted-red transition-colors">+233 352 196 098</a><br>
+                    <a href="tel:+233540538403" class="hover:text-muted-red transition-colors">+233 540 538 403</a>
                   </p>
                 </div>
               </div>
@@ -59,7 +59,7 @@
                 <div>
                   <h3 class="font-bold text-navy mb-1">Email</h3>
                   <p class="text-gray-700">
-                    <a href="mailto:presecbkm@gmail.com" class="hover:text-muted-red transition-colors">presecbkm@gmail.com</a>
+                    <a href="mailto:presbyberekumshs@ges.gov.gh" class="hover:text-muted-red transition-colors">presbyberekumshs@ges.gov.gh</a>
                   </p>
                 </div>
               </div>
@@ -200,12 +200,20 @@
         <h2 class="text-4xl font-bold text-navy text-center mb-8" data-aos="fade-up">Find Us</h2>
         <div class="max-w-5xl mx-auto" data-aos="fade-up">
           <!-- TODO: replace the q= search with the school's exact Google Maps location once available -->
-          <div class="rounded-lg overflow-hidden shadow-lg bg-gray-200">
+          <div class="relative rounded-lg overflow-hidden shadow-lg bg-gray-200">
+            <!-- Shown behind the map until Google Maps finishes loading (it can take several seconds) -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-navy/60" aria-hidden="true">
+              <svg class="w-10 h-10 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span class="text-sm font-medium">Loading map…</span>
+            </div>
+            <!-- Loads with the page (not lazily) so it is usually ready by the time visitors scroll here -->
             <iframe
               title="Map of Berekum, Bono Region, Ghana"
               src="https://maps.google.com/maps?q=Berekum%2C%20Bono%20Region%2C%20Ghana&z=14&output=embed"
-              class="w-full h-96 border-0 block"
-              loading="lazy"
+              class="relative w-full h-96 border-0 block"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
             ></iframe>

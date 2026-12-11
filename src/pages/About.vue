@@ -294,17 +294,17 @@ const staffGroups = [
   {
     title: 'Administration & Support',
     members: [
-      { position: 'School Bursar', name: '', photo: bursarPhoto },
-      { position: 'Administrator', name: '', photo: administratorPhoto },
-      { position: 'Counsellor', name: '', photo: counsellorPhoto }
+      { position: 'Bursar', name: 'John Dorzie', photo: bursarPhoto },
+      { position: 'Administrator', name: 'Kwasi Asubonteng', photo: administratorPhoto },
+      { position: 'Guidance and Counselling Coordinator', name: 'Emmanuel Appiah', photo: counsellorPhoto }
     ]
   },
   {
     title: 'Boarding & Student Welfare',
     members: [
-      { position: 'Senior Housemaster', name: '', photo: seniorHousemasterPhoto },
-      { position: 'Senior Housemistress', name: '', photo: seniorHousemistressPhoto },
-      { position: 'Senior Housemaster (Special Duties)', name: '', photo: specialDutiesPhoto },
+      { position: 'Senior Housemaster', name: 'Andrews Nunyou', photo: seniorHousemasterPhoto },
+      { position: 'Senior Housemistress', name: 'Joyce Dede Nuertey', photo: seniorHousemistressPhoto },
+      { position: 'Senior Housemaster (Special Duties)', name: 'Isaac Ferka Boateng', photo: specialDutiesPhoto },
       { position: 'Matron', name: '', photo: null }
     ]
   }

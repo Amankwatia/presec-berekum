@@ -76,7 +76,7 @@
           <h2 class="text-4xl font-bold text-navy mb-4">Notable Alumni</h2>
           <p class="text-gray-600">Celebrating old students who are making a difference.</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           <div
             v-for="(alumni, i) in notableAlumni"
             :key="alumni.name + i"
@@ -449,7 +449,7 @@
     </section>
 
     <!-- ── Alumni Projects ─────────────────────────────────────────── -->
-    <section class="py-16 bg-gray-50">
+    <section v-if="SHOW_ALUMNI_PROJECTS" class="py-16 bg-gray-50">
       <div class="container mx-auto px-4 max-w-5xl">
         <div class="text-center mb-12" data-aos="fade-up">
           <h2 class="text-4xl font-bold text-navy mb-4">Alumni Projects</h2>
@@ -533,7 +533,7 @@
     </section>
 
     <!-- ── Alumni Gallery ─────────────────────────────────────────── -->
-    <section class="py-16 bg-gray-50">
+    <section v-if="SHOW_ALUMNI_GALLERY" class="py-16 bg-gray-50">
       <div class="container mx-auto px-4 max-w-6xl">
         <div class="text-center mb-12" data-aos="fade-up">
           <h2 class="text-4xl font-bold text-navy mb-4">Alumni Gallery</h2>
@@ -612,6 +612,12 @@
 import { onBeforeUnmount, ref } from 'vue'
 import kyeremeFosu from '@/assets/alumni/kyereme-fosu.jpg'
 import millerMaxwellAduTakyi from '@/assets/alumni/miller-maxwell-adu-takyi.jpg'
+import felixAfenaGyan from '@/assets/alumni/felix-afena-gyan.jpg'
+
+// ── Section visibility ──────────────────────────────────────────────
+// Hidden until real projects and photos are ready. Set to true to show again.
+const SHOW_ALUMNI_PROJECTS = false
+const SHOW_ALUMNI_GALLERY = false
 
 // ── Scroll helper ────────────────────────────────────────────────────
 function scrollTo(id) {
@@ -655,26 +661,21 @@ const notableAlumni = [
     name: 'Kyereme Fosu',
     yearGroup: '2001',
     profession: 'Professional Teacher, Educational Administrator',
-    photo: kyeremeFosu
+    photo: kyeremeFosu,
+    email: 'nanafosukyereme1@gmail.com'
   },
   {
     name: 'Miller Maxwell Adu Takyi',
+    yearGroup: '2013',
     profession: 'Lawyer, Public Administrator, Youth Leader, Political Activist',
     photo: millerMaxwellAduTakyi,
     email: 'maxwelladutakyi@gmail.com'
   },
   {
-    name: 'Alumni Name',
-    yearGroup: '2002',
-    profession: 'Entrepreneur',
-    achievement: 'Supporting school development and infrastructure projects.'
+    name: 'Felix Afena Ohene-Gyan',
+    profession: 'Professional Footballer, Ghana Black Stars, Iğdır Futbol Kulübü',
+    photo: felixAfenaGyan
   },
-  {
-    name: 'Alumni Name',
-    yearGroup: '1998',
-    profession: 'Public Servant',
-    achievement: 'Promoting leadership and civic responsibility among students.'
-  }
 ]
 
 // ── Support areas ────────────────────────────────────────────────────

@@ -221,12 +221,12 @@
 <script setup>
 import HeroSection from '../components/HeroSection.vue'
 import NewsCard from '../components/NewsCard.vue'
-import { latestNews, upcomingEvents, dayOf, monthOf } from '@/data/news'
+import { latestNews, findStory, upcomingEvents, dayOf, monthOf } from '@/data/news'
 
-import galleryAcademics from '@/assets/gallery/aboy2.jpg'
-import galleryCulture from '@/assets/gallery/setho4.jpg'
-import galleryAwards from '@/assets/gallery/gathering.jpg'
-import galleryStudents from '@/assets/gallery/students.jpg'
+import galleryAcademics from '@/assets/gallery/students-tablets-classroom.jpg'
+import galleryCulture from '@/assets/gallery/cultural-day-costumes.jpg'
+import galleryAwards from '@/assets/gallery/classroom-block-e.jpg'
+import galleryStudents from '@/assets/gallery/house-sports-exercise.jpg'
 import scienceLabPhoto from '@/assets/facilities/science-lab.jpg'
 import dormitoriesPhoto from '@/assets/facilities/dormitories.jpg'
 import classroomsPhoto from '@/assets/facilities/classrooms.jpg'
@@ -313,25 +313,33 @@ const featuredGallery = [
     image: galleryCulture
   },
   {
-    title: 'Science Laboratory Innovations',
+    title: 'Digital Learning in Class',
     category: 'Campus',
-    description: 'Hands-on laboratory learning that anchors PRESEC’s academic excellence.',
+    description: 'Students using tablets in class to access lessons and learning resources.',
     image: galleryAcademics
   },
   {
-    title: 'Classroom Collaboration',
-    category: 'Students',
-    description: 'Learners engaged in collaborative study sessions that build confidence and leadership.',
+    title: 'Sports & Fitness',
+    category: 'Sports',
+    description: 'Students in their house colours keeping active with group exercise on the school field.',
     image: galleryStudents
   },
   {
-    title: 'Regional Awards Night',
-    category: 'Awards',
-    description: 'Celebrating academic and co-curricular honours achieved by our outstanding students.',
+    title: 'Our Classroom Blocks',
+    category: 'Facilities',
+    description: 'Spacious two-storey classroom blocks set around open grounds at the heart of our campus.',
     image: galleryAwards
   }
 ]
 
-const latest = latestNews(2)
+// Card 1: the newest story. Card 2: a pinned story (change the slug to pin another).
+// If the pinned story is missing or is already the newest, card 2 falls back to the next newest.
+const PINNED_STORY_SLUG = '2026-admissions-now-open'
+const pinned = findStory(PINNED_STORY_SLUG)
+const [newest, ...others] = latestNews(3)
+const latest = [
+  newest,
+  pinned && pinned.slug !== newest.slug ? pinned : others.find((item) => item.slug !== newest.slug)
+].filter(Boolean)
 const events = upcomingEvents(3)
 </script>
